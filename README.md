@@ -19,6 +19,11 @@ CNAME               Custom domain (labs.moneyai168.com)
 ```
 
 ## Changelog / 變更紀錄
+- **2026-11-29**（今日）— 由 /bobo-autopublish 全自主發布 2 篇文章：
+  `formulas/dividend-reinvestment-future-value.html`（#114 · 金融 · Pro，配息再投入終值，100 萬 20 年 → 3,957,412）、`2026-11-25-epoch-rts-16-ages.html`（RTS 時代擴到 16 個、AI 升級優先度卡死）。
+  Writing 區依時間倒序插入；Formula 卡片由 placeholder 轉為連結、分類計數不變（Tier 一致）。
+  通過 QA gate（紅線/結構/佔位/不覆蓋/LLM自評/數值驗算）自動上線；`2026-11-22-dependabot-dismissed-alerts.html` 通過 QA 但超過每次 2 篇上限，留待下次。
+  Auto-published 2 drafts from _pending/ via /bobo-autopublish on 2026-11-29.
 
 - **2026-11-28**（今日）— 由 /bobo-autopublish 全自主發布 2 篇文章：
   `formulas/dca-future-value.html`（#113 · 金融 · Pro，定期定額終值，年化報酬換算等效月報酬而非直接除以 12）、`2026-11-27-epoch-rts-v050-release.html`（發布前先驗收 Epoch RTS v0.5.0 與 3489 行音效 ERROR）。
