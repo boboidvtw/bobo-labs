@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>把 RTS 時代從 2 個擴到 16 個，AI 先被自己的升級優先度卡死 · Bobo Labs</title>
+  <meta name="description" content="epoch_rts（0 A.D. R28 Mod）時代階梯擴到 16 級、AI 平衡與騎兵攻城編隊，再發布 v0.4.0 試玩包。最難的 bug 不在數值，在 Petra 的佇列優先度。" />
+  <link rel="canonical" href="https://labs.moneyai168.com/writing/2026-11-25-epoch-rts-16-ages.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="article.css" />
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">∑</span>
+        <span class="brand-name">Bobo&nbsp;Labs</span>
+      </a>
+      <nav aria-label="主導覽">
+        <ul class="nav-list">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#writing">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/#writing">← 回 Writing &amp; Docs</a>
+      <p class="article-eyebrow">Writing · Daily log · 2026-11-25</p>
+      <h1 class="article-title">把 RTS 時代從 2 個擴到 16 個，AI 先被自己的升級優先度卡死</h1>
+      <p class="article-lede">
+        epoch_rts 是我在 0 A.D. R28 上做的 Mod。這兩天把時代階梯從 2 級擴到 5 級，再擴到 16 級（史前到太空），
+        接著讓 AI 帶騎兵和攻城武器進攻，最後打包成 v0.4.0 試玩版。
+        數值平衡花了一半時間，另一半花在一個我一開始猜錯根因的問題：AI 為什麼老是太晚出兵。
+      </p>
+
+      <div class="article-body">
+        <h2>16 個時代怎麼來的</h2>
+        <p>
+          起點是青銅到文藝復興共 5 個時代。我比照世紀爭霸的 15 時代再加一個鐵器，
+          排成史前、石器、銅器、青銅、鐵器、黑暗、中世紀、文藝復興、帝國、工業、原子（WWI、WWII、現代）、數位、奈米、太空。
+          帝國以後只給數值加成，沒有新的美術資源，先把階梯跑通再說。
+        </p>
+        <p>
+          設計上只有一個真相來源：<strong>g_EpochAges</strong> 這張表。模擬、GUI、遊戲設定、AI 全部讀它，
+          新增一個時代只動一處。對戰設定另外加了「開局時代」和「結束時代」，預設青銅到太空。
+          開局時代在遊戲初始化時、AI 初始化之前補發前面的時代並濾掉通知；結束時代之後的科技則直接停用。
+        </p>
+
+        <h2>踩坑一：農田放錯時代，AI 永遠湊不到 100 食物</h2>
+        <p>
+          史前開局時，我把農田放在石器時代才解鎖。結果 AI 的食物卡在 60，
+          永遠湊不到升級要的 100，整局停在史前。
+          把農田移回史前就解了。症狀是「AI 不動」，根因是科技樹的解鎖順序，不是 AI 邏輯。
+        </p>
+
+        <h2>踩坑二：我以為是升級太快，其實是優先度</h2>
+        <p>
+          平衡的目標是讓 AI 對不操作的玩家在 16 到 19 分鐘內獲勝，一開始約 21 分。
+          我先降中期時代的價格，想讓 AI 早點升級完、早點出兵。
+          seed 7 反而變更長：AI 升得更快，多升了一個帝國時代，兵反而更晚出。
+        </p>
+        <p>
+          我接著加了「進攻中暫停升級」的規則，這條規則從頭到尾沒有觸發過，因為第一波進攻在文藝復興之後才出發。
+          用一個暫時的 debug 旗標印出攻擊計畫的狀態，才看到真正的原因：
+          Petra 佇列裡，研究科技的優先度是 700，攻擊計畫只有 90。
+          升級永遠先於出兵，AI 把資源全砸在科技上。
+        </p>
+        <p>
+          解法是自己寫 <strong>epochCheckPhase</strong> 取代 Petra 原本的 checkPhase：
+          門檻看時代在階梯上的位置，鐵器以前用 popPhase2、黑暗時代用 workPhase3，之後用 workPhase4；
+          鐵器之後的時代，majorTech 優先度壓到 50。最後 AI 對不操作玩家的獲勝時間落在 16 到 19 分。
+        </p>
+
+        <h2>騎兵和攻城武器：目標太高會拖住第一波</h2>
+        <p>
+          我讓 AI 進攻編入騎兵（Cavalry 加 Swordsman）和 Petra 原生的 Siege。
+          騎兵每 5 回合檢查一次，能訓練就加進去，目標 6 隻。
+          踩到的坑是 Petra 的 mustStart 要求每個類別都達到 targetSize 才出發：
+          騎兵目標設 6，seed 42 的獲勝時間直接拉到 1201 秒，整波進攻被騎兵拖住。
+          把優先度提到 1.5 沒用，因為卡的是金屬不是優先度。
+        </p>
+        <p>
+          折衷：步兵湊滿時，騎兵目標降到現有人數，不拖住出發；之後的波次才補到 6 隻騎兵加 1 台攻城武器。
+          AI 對 AI 的長局裡，1351 秒和 1380 秒各有一波實際帶著它們出發。
+        </p>
+
+        <h2>發布 v0.4.0：三件文件上的小事</h2>
+        <p>
+          試玩版用 R28 的 tutorial 通知做繁中開場說明。每項 instruction 要個別翻譯，換行要另放一個換行項，
+          msgid 才對得上 po 檔。R28 的 zh_TW 把 P 鍵熱鍵標題翻成「心」，所以說明文字直接寫 Ctrl+P。
+        </p>
+        <p>
+          打包腳本只收 git 追蹤的檔案和玩家地圖，ZipInfo 的時間與權限固定，所以每次打包的 sha256 一致。
+          另外兩件事：文件寫「約 400 KB」是解壓後大小，實際下載只有 90 KB，發布後我拿 GitHub 回報的資產大小回頭核對才發現；
+          repo 的 Issues 是關閉的，Release notes 不能把 Issue 連結當回報管道。
+          全螢幕 SDL 遊戲收不到合成點擊，選單流程只能留給真人驗證，目前試玩包等人找 1 到 3 位試玩者。
+        </p>
+
+        <h2>關鍵教訓</h2>
+        <div class="takeaway">
+          <p><strong>先印狀態再改數值</strong>：我降了價格、加了暫停規則，都沒動到問題。一個暫時的 debug 輸出就看出 700 對 90 的優先度差。</p>
+          <p><strong>單一真相表</strong>：16 個時代全讀同一張 g_EpochAges，擴階梯時只改一處，GUI 和 AI 不會各自漂移。</p>
+          <p><strong>「AI 不動」先查解鎖順序</strong>：農田放錯時代，症狀像 AI 壞了，根因在資源門檻永遠湊不滿。</p>
+          <p><strong>門檻類參數會互相拖住</strong>：騎兵 targetSize 6 讓 seed 42 的獲勝時間拉到 1201 秒；每加一個必要類別，都要重跑多個 seed 看出發時間。</p>
+          <p><strong>文件數字要用發布後的實際值核對</strong>：解壓後 400 KB 和下載 90 KB 是兩個數字，寫文件時容易混用。</p>
+        </div>
+
+        <div class="article-foot">
+          來源：個人開發日誌 2026-11-25 · epoch_rts（0 A.D. R28 Mod） · 16 時代 · AI 獲勝時間 960–1126 秒（5 個 seed） · v0.4.0 下載約 90 KB
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Bobo Labs</span>
+      <span>Built by hand. No frameworks.</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="article.js" defer></script>
+</body>
+</html>

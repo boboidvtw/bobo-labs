@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>配息再投入終值怎麼算？100 萬股利全部再投入 20 年（股價成長 3%、殖利率 4% 實例） · Bobo Labs</title>
+  <meta name="description" content="配息再投入終值公式 FV = P × ((1+g)(1+y))^t：股價年成長 g、殖利率 y、股利全數再投入。用 100 萬、g=3%、y=4%、20 年的實例算出約 396 萬，並對比殖利率 2%/6%、年限 10/30 年，以及 (1+g+y) 加總估算的誤差。" />
+  <meta property="og:title" content="配息再投入終值怎麼算？100 萬股利全部再投入 20 年" />
+  <meta property="og:description" content="股價成長與殖利率相乘，再取 t 次方。附殖利率與年限敏感度、加總估算的誤差比較。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://labs.moneyai168.com/formulas/dividend-reinvestment-future-value.html" />
+  <link rel="canonical" href="https://labs.moneyai168.com/formulas/dividend-reinvestment-future-value.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../writing/article.css" />
+  <link rel="stylesheet" href="formula.css" />
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "TechArticle", "headline": "配息再投入終值怎麼算？100 萬股利全部再投入 20 年（股價成長 3%、殖利率 4% 實例）", "url": "https://labs.moneyai168.com/formulas/dividend-reinvestment-future-value.html", "datePublished": "2026-11-28", "inLanguage": "zh-Hant", "isPartOf": { "@type": "WebSite", "name": "Bobo Labs", "url": "https://labs.moneyai168.com/" } }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://labs.moneyai168.com/" },
+    { "@type": "ListItem", "position": 2, "name": "公式庫", "item": "https://labs.moneyai168.com/formulas/" },
+    { "@type": "ListItem", "position": 3, "name": "配息再投入終值", "item": "https://labs.moneyai168.com/formulas/dividend-reinvestment-future-value.html" }
+  ] }
+  </script>
+  <script type="application/json" id="formula-check">
+  {
+    "expr": "P * ((1 + g) * (1 + y)) ** t",
+    "cases": [
+      {"input": {"P": 1000000, "g": 0.03, "y": 0.04, "t": 20},
+       "expect": 3957412.125, "tol": 1, "text": "3,957,412"},
+      {"input": {"P": 1000000, "g": 0.03, "y": 0.02, "t": 20},
+       "expect": 2683786.286, "tol": 1, "text": "2,683,786"},
+      {"input": {"P": 1000000, "g": 0.03, "y": 0.06, "t": 20},
+       "expect": 5792443.408, "tol": 1, "text": "5,792,443"},
+      {"input": {"P": 1000000, "g": 0.03, "y": 0.04, "t": 10},
+       "expect": 1989324.540, "tol": 1, "text": "1,989,325"},
+      {"input": {"P": 1000000, "g": 0.03, "y": 0.04, "t": 30},
+       "expect": 7872577.055, "tol": 1, "text": "7,872,577"},
+      {"input": {"P": 1000000, "g": 0.03, "y": 0.04, "t": 1},
+       "expect": 1071200, "tol": 0.5, "text": "1,071,200"},
+      {"input": {"P": 500000, "g": 0.03, "y": 0.04, "t": 20},
+       "expect": 1978706.063, "tol": 1, "text": "1,978,706"},
+      {"input": {"P": 1000000, "g": 0.03, "y": 0, "t": 20},
+       "expect": 1806111.235, "tol": 1, "text": "1,806,111"},
+      {"input": {"P": 1000000, "g": 0, "y": 0.04, "t": 20},
+       "expect": 2191123.143, "tol": 1, "text": "2,191,123"},
+      {"input": {"P": 1000000, "g": 0.06, "y": 0.01, "t": 20},
+       "expect": 3913314.760, "tol": 1, "text": "3,913,315"},
+      {"expr": "P * ((1 + g) * (1 + y)) ** t - P",
+       "input": {"P": 1000000, "g": 0.03, "y": 0.04, "t": 20},
+       "expect": 2957412.125, "tol": 1, "text": "2,957,412"},
+      {"expr": "P * ((1 + g) * (1 + y)) ** t - P * (1 + g) ** t",
+       "input": {"P": 1000000, "g": 0.03, "y": 0.04, "t": 20},
+       "expect": 2151300.891, "tol": 1, "text": "2,151,301"},
+      {"expr": "P * (1 + g + y) ** t",
+       "input": {"P": 1000000, "g": 0.03, "y": 0.04, "t": 20},
+       "expect": 3869684.462, "tol": 1, "text": "3,869,684"},
+      {"expr": "P * ((1 + g) * (1 + y)) ** t - P * (1 + g + y) ** t",
+       "input": {"P": 1000000, "g": 0.03, "y": 0.04, "t": 20},
+       "expect": 87727.663, "tol": 1, "text": "87,728"},
+      {"expr": "(1 + g) * (1 + y) - 1",
+       "input": {"g": 0.03, "y": 0.04},
+       "expect": 0.0712, "tol": 0.000001, "scale": 100, "text": "7.12"},
+      {"expr": "((1 + g) * (1 + y)) ** t",
+       "input": {"g": 0.03, "y": 0.04, "t": 20},
+       "expect": 3.957412, "tol": 0.0005, "text": "3.957"}
+    ]
+  }
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark">∑</span><span class="brand-name">Bobo&nbsp;Labs</span></a><nav aria-label="主導覽"><ul class="nav-list"><li><a href="/#work">Work</a></li><li><a href="/#writing">Writing</a></li><li><a href="/formulas/">Formulas</a></li><li><a href="/#contact">Contact</a></li></ul></nav></div></header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/formulas/">← 回 Formula Library</a>
+      <p class="article-eyebrow">Formula · 金融 · #114 <span class="formula-tier formula-tier--pro">Pro</span></p>
+      <h1 class="article-title">配息再投入終值怎麼算？100 萬股利全部再投入，20 年後變多少</h1>
+      <p class="article-meta">
+        <span class="article-meta-author">Amy</span>
+        <span class="article-meta-sep">·</span>
+        <span>2026-11-28</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time" data-reading-time>—</span>
+      </p>
+      <p class="article-lede">
+        本金 1,000,000 元買進一檔股票，股價每年成長 3%、殖利率 4%，領到的股利全部再買進同一檔，持有 20 年，終值是多少？
+        答案是 <strong>3,957,412 元</strong>，是本金的 3.957 倍。
+        公式是 FV = P × ((1+g)(1+y))<sup>t</sup>：每年資產乘上「股價成長」和「股利再投入」兩個因子，連乘 t 年。
+        若只有股價成長、股利領走不再投入，同樣 20 年只剩 1,806,111 元。這篇用實例拆開兩個因子各貢獻多少，
+        以及為什麼不能把 g 和 y 直接相加。
+      </p>
+
+      <div class="article-body">
+        <div class="formula-box">
+          <div class="formula-box-eq">FV = P × ((1 + g)(1 + y))<sup>t</sup></div>
+          <div class="formula-box-note">P 初始本金 · g 股價年成長率（小數）· y 殖利率（小數，股利全數再投入）· t 年數 · FV 期末市值</div>
+        </div>
+
+        <table class="formula-vars">
+          <thead><tr><th>變數</th><th>意義</th><th>單位</th><th>典型值</th></tr></thead>
+          <tbody>
+            <tr><td>FV</td><td>第 t 年底的持股市值（含再投入股利買進的部分）</td><td>元</td><td>計算結果</td></tr>
+            <tr><td>P</td><td>初始本金，一次投入</td><td>元</td><td>1,000,000</td></tr>
+            <tr><td>g</td><td>股價每年成長率</td><td>%（公式內用小數）</td><td>3</td></tr>
+            <tr><td>y</td><td>殖利率 = 年股利 ÷ 股價；假設每年維持不變，股利全數買回同一檔</td><td>%（公式內用小數）</td><td>4</td></tr>
+            <tr><td>t</td><td>持有年數</td><td>年</td><td>20</td></tr>
+          </tbody>
+        </table>
+
+        <h2>公式從哪裡來？每年兩個乘數</h2>
+        <p>
+          設每年初持有 N 股、股價 S。一年後股價變成 S × (1+g)。股利是殖利率乘以持股市值，
+          用來再買進的股數是 N × y，所以股數變成 N × (1+y)。
+          年底市值 = 股數 × 股價 = N(1+y) × S(1+g)，也就是年初市值乘上 (1+g)(1+y)。
+        </p>
+        <p>
+          每年重複同一件事，t 年後市值就是 P × ((1+g)(1+y))<sup>t</sup>。
+          把兩個因子乘開：(1+g)(1+y) = 1 + g + y + g·y。以 g = 3%、y = 4% 代入，
+          每年的總成長率是 <strong>7.12%</strong>，不是 3% + 4% = 7%。多出來的 0.12% 是交叉項 g·y = 0.03 × 0.04：
+          股利買進的股票，自己也會跟著股價成長。
+        </p>
+        <p>
+          這條公式和<a href="/formulas/compound-interest.html">複利終值</a>同樣是「本金乘上成長因子的 t 次方」，
+          差別在於成長因子由兩個來源相乘而成。殖利率本身的定義見<a href="/formulas/dividend-yield.html">殖利率</a>。
+        </p>
+
+        <h2>用真實數字算一遍：100 萬、g = 3%、y = 4%、20 年</h2>
+        <p>
+          第一步，算每年的總成長因子：1.03 × 1.04 = 1.0712，也就是每年成長 7.12%。
+        </p>
+        <p>
+          第二步，連乘 20 年：1.0712<sup>20</sup> = 3.957，代表資產放大到 3.957 倍。
+        </p>
+        <p>
+          第三步，乘上本金：FV = 1,000,000 × 3.957 = <strong>3,957,412</strong> 元。
+          扣掉本金，總增值 = <strong>2,957,412</strong> 元。
+        </p>
+        <p>
+          驗證第一年：t = 1 時 FV = 1,000,000 × 1.0712 = 1,071,200 元。其中股價成長讓市值增加 30,000 元，
+          股利再投入買進價值 41,200 元的股票（4% × 已成長的市值 1,030,000 元），合計 71,200 元，與 7.12% 一致。
+        </p>
+
+        <h2>股利再投入貢獻多少？對比「股利領走」</h2>
+        <p>
+          如果股利領出來花掉、不再買進，持股只受股價成長影響：FV = P × (1+g)<sup>t</sup> = 1,000,000 × 1.03<sup>20</sup> = 1,806,111 元。
+          和再投入的 3,957,412 元相比，差距是 <strong>2,151,301</strong> 元，全部來自「領到的股利被拿去買股票，
+          買到的股票再繼續成長與配息」這條路徑。
+        </p>
+        <p>
+          反過來，若股價完全不成長（g = 0），只靠殖利率 4% 滾動 20 年，終值是 2,191,123 元。
+          殖利率不是只有「每年領 4%」的現金流，只要選擇再投入，它就是一個和股價成長同等地位的複利因子。
+        </p>
+
+        <h2>不能把 g 和 y 相加：兩種估算差多少？</h2>
+        <p>
+          常見的快速估算是把股價成長和殖利率加成「總報酬率」7%，再用複利算：
+          1,000,000 × 1.07<sup>20</sup> = 3,869,684 元。與本文公式的 3,957,412 元相比，
+          少算了 <strong>87,728</strong> 元。原因就是前面提到的交叉項 g·y，每年被忽略 0.12%，20 年累積成可觀的差額。
+          g 和 y 愈大、年限愈長，差距愈明顯。
+        </p>
+        <p>
+          另一個有趣的性質：公式對 g 和 y 是對稱的。g = 6%、y = 1% 的結果是 3,913,315 元，
+          和 g = 1%、y = 6% 完全相同，因為 (1.06)(1.01) = (1.01)(1.06)。在「股利全數再投入」的假設下，
+          總成長只取決於兩個因子的乘積，不在乎成長來自股價還是來自配息。
+          （實務上，配息要課稅、股價成長則在賣出時才實現，兩者並不等價；這是模型沒有納入的部分。）
+        </p>
+
+        <h2>殖利率差 4 個百分點，20 年後差多少？</h2>
+        <p>固定 P = 1,000,000、g = 3%、t = 20，只改殖利率：</p>
+        <table class="formula-vars">
+          <thead><tr><th>殖利率 y</th><th>年總成長</th><th>終值 FV</th></tr></thead>
+          <tbody>
+            <tr><td>2%</td><td>5.06%</td><td>2,683,786</td></tr>
+            <tr><td>4%</td><td>7.12%</td><td>3,957,412</td></tr>
+            <tr><td>6%</td><td>9.18%</td><td>5,792,443</td></tr>
+          </tbody>
+        </table>
+        <p>
+          殖利率從 2% 到 6%，終值從 2,683,786 元增加到 5,792,443 元。
+          這是以「股價成長率不受殖利率影響」為前提的數學結果；實際上高殖利率股票的股價成長通常不同，
+          選股時兩者要一起看，不能只比較其中一個。
+        </p>
+
+        <h2>持有年限怎麼影響？10 年、20 年、30 年</h2>
+        <p>固定 P = 1,000,000、g = 3%、y = 4%，只改年數：</p>
+        <table class="formula-vars">
+          <thead><tr><th>持有年數 t</th><th>終值 FV</th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>1,989,325</td></tr>
+            <tr><td>20</td><td>3,957,412</td></tr>
+            <tr><td>30</td><td>7,872,577</td></tr>
+          </tbody>
+        </table>
+        <p>
+          每多 10 年，終值大約翻一倍。金額則是線性的：本金從 1,000,000 減半成 500,000，
+          20 年後的終值也減半，為 1,978,706 元。P 只是乘數，g、y、t 決定放大倍數。
+        </p>
+
+        <div class="formula-callout">
+          <div class="formula-callout-title">⚠️ 常見錯誤</div>
+          <p style="margin: 0;">
+            <strong>把 g 和 y 直接相加再套複利</strong>：7% 的複利會讓 20 年終值少算 87,728 元，因為漏掉了 g·y 交叉項。
+            另一個錯誤是單位：公式內的 g、y 要用小數（0.03、0.04），若直接代入 3 和 4，會得到荒謬的巨大數字。
+            還要注意本模型假設殖利率每年固定不變、股利當年全部再投入、沒有稅金與手續費；
+            現實中股利常有稅負、股價波動使殖利率逐年變化，結果是名目、理想化的數學值。
+          </p>
+        </div>
+
+        <h2>動手算算看</h2>
+        <p>
+          ∑ Calc Pro 提供這條公式的互動計算，有四個輸入欄：初始本金、股價年成長率（%，例如填 3）、
+          殖利率（%，例如填 4，股利全數再投入）與年數。填入 1000000、3、4、20，按「計算」，
+          得到本文的 3,957,412 元。
+        </p>
+      </div>
+
+      <div class="formula-interactive">
+        <div class="formula-interactive-head">
+          <span class="formula-interactive-title">∑ Calc · 配息再投入終值 #114</span>
+          <a class="formula-interactive-link" href="https://boboidvtw.github.io/?formula=114&utm_source=bobolabs&utm_medium=formula_article&utm_campaign=formula_lib" target="_blank" rel="noopener">在 ∑ Calc 開啟 ↗</a>
+        </div>
+        <iframe src="https://boboidvtw.github.io/?embed=1&formula=114" title="配息再投入終值互動計算機" loading="lazy"></iframe>
+      </div>
+
+      <div class="formula-related">
+        <div class="formula-related-title">延伸閱讀</div>
+        <ul>
+          <li><a href="/formulas/dividend-yield.html">殖利率 — 年股利與股價的比值</a></li>
+          <li><a href="/formulas/compound-interest.html">複利終值 — 單筆本金的長期滾動</a></li>
+          <li><a href="/formulas/cagr.html">年化報酬率 CAGR — 年化報酬的定義與算法</a></li>
+          <li><a href="/formulas/dca-future-value.html">定期定額終值 — 每月投入的長期累積</a></li>
+          <li><a href="/formulas/real-return.html">實質報酬率 — 扣掉通膨後的真實成長</a></li>
+        </ul>
+      </div>
+
+      <div class="article-foot">
+        來源：複利與總報酬的標準財務數學（total return = 價格報酬與股利再投入的乘積）；殖利率定義依一般證券分析教科書 ·
+        本文所有數字均以上述公式實算並通過站台數值驗算腳本 ·
+        全文僅作數學說明，不構成投資建議，也不預測任何報酬率。
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 Bobo Labs · <a href="/">labs.moneyai168.com</a></p></div></footer>
+
+  <script src="../writing/article.js" defer></script>
+</body>
+</html>
