@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>被自動關閉的 3 個 high 警示，我逐一查過 · Bobo Labs</title>
+  <meta name="description" content="一個 Electron 專案有 3 個被 auto-dismiss 的 high 等級 Dependabot 警示。逐一重現後升 image-size 與 zod，並用帶版本的 npm override 限縮改動範圍。" />
+  <link rel="canonical" href="https://labs.moneyai168.com/writing/2026-11-22-dependabot-dismissed-alerts.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="article.css" />
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">∑</span>
+        <span class="brand-name">Bobo&nbsp;Labs</span>
+      </a>
+      <nav aria-label="主導覽">
+        <ul class="nav-list">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#writing">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/#writing">← 回 Writing &amp; Docs</a>
+      <p class="article-eyebrow">Writing · Daily log · 2026-11-22</p>
+      <h1 class="article-title">被自動關閉的 3 個 high 警示，我逐一查過</h1>
+      <p class="article-lede">
+        Dependabot 面板上有 3 個 high 警示處於 auto-dismissed，沒人看，也沒人處理。我把它們逐一重現：image-size 讀到長度 0 的圖片會無限迴圈，zod 的保護只在 schema 有上限時生效。修完後 auto-dismissed 清單歸零。
+      </p>
+
+      <div class="article-body">
+        <h2>三個被自動關閉的高風險警示</h2>
+        <p>
+          一個 Electron 專案的 Dependabot 面板裡，有 3 個 high 等級的警示是 auto-dismiss 狀態：alert #44（zod）、#14 與 #15（image-size）。自動關閉不等於沒有風險，只是規則判定它是開發期依賴而不進列表。我把這 3 個逐一查過，結果是 2 個依賴都值得升版。
+        </p>
+        <p>
+          修完的 PR 是 #94，main 的 CI 4 個 job 全綠；3 個 alert 變成 fixed，auto-dismissed 清單歸零，open 的只剩 2 個 medium、2 個 low。
+        </p>
+
+        <h2>image-size：長度為 0 的圖片讓迴圈不前進</h2>
+        <p>
+          漏洞在 ICNS、JXL、HEIF 這幾種格式：解析時 box 長度是 0，offset 加 0 就不前進，變成無限迴圈。專案裡的 <code>web-ext lint</code> 會依內容解析擴充套件的 icon，所以不是「只裝著」而已。
+        </p>
+        <p>
+          我拿 PoC 實測：舊版（2.0.2）記憶體被耗盡，2.0.4 正常結束。這種「讀圖就卡死」的問題，只看 CVSS 分數看不出它在你的流程裡會不會被觸發，要跑一次才知道。
+        </p>
+
+        <h2>zod：警示關了，不代表行為有防護</h2>
+        <p>
+          上游的修法是在 schema 有長度上限時提早退出。我檢查 knip 與 eslint-plugin-react-hooks 兩個會讀到 zod 的工具，它們的 schema 都沒有上限，所以提早退出的保護根本不會生效。
+        </p>
+        <p>
+          不過輸入是 repo 內的設定檔，不是外部資料，風險低。我仍把 zod 從 4.6.5 升到 4.6.7，因為鎖檔裡只動這兩個 entry，成本幾乎是零。
+        </p>
+
+        <h2>用帶版本的 override 只動一個 parent</h2>
+        <p>
+          image-size 是 addons-linter 的依賴，我在 package.json 加的是 <code>overrides."addons-linter@10.8.0"."image-size" = "2.0.4"</code>，而不是全域覆蓋。key 帶版本，代表只對這個版本的 parent 套用，之後 parent 升級時不會把新依賴降回舊版。
+        </p>
+        <p>
+          反面也要知道：若新版 parent 仍然鎖著有漏洞的版本，override 失效，alert 會回來。我沒有升 web-ext 10.8.0，因為那會連帶 2 個 transitive major，這個改動只列成提案。
+        </p>
+
+        <h2>產生鎖檔的小細節</h2>
+        <p>
+          npm 10 重新產生鎖檔時，會刪掉 192 行 <code>libc</code> 欄位，diff 變得很吵。改用 package.json 的 packageManager 指定的 npm 11，才只剩 2 個依賴的版本變動。
+        </p>
+        <p>
+          另外在 worktree 裡安裝時加 <code>--ignore-scripts</code>，因為 prepare 腳本會改 <code>core.hooksPath</code>。順帶發現 hooksPath 指向的 .githooks 目錄在主 checkout 與 worktree 都不存在，commit hook 其實一直沒跑；這一項只記錄，沒有修。
+        </p>
+
+        <h2>關鍵教訓</h2>
+        <div class="takeaway">
+          <p><strong>auto-dismissed 不是安全</strong>：自動關閉只是規則判定它不重要，仍要看它在你的流程裡會不會被觸發</p>
+          <p><strong>用 PoC 驗證修復</strong>：舊版 2.0.2 耗盡記憶體、2.0.4 正常結束，比讀 changelog 更確定</p>
+          <p><strong>警示關閉與行為防護是兩件事</strong>：zod 的提早退出只在 schema 有上限時生效，沒有上限就沒有保護</p>
+          <p><strong>override 帶上 parent 版本</strong>：只動一個 parent 不會誤降新依賴，但 parent 升級後要回頭確認漏洞有沒有回來</p>
+          <p><strong>鎖檔用專案指定的 npm</strong>：npm 10 與 11 對 libc 欄位處理不同，用錯版本 diff 會多出 192 行</p>
+        </div>
+
+
+        <div class="article-foot">
+          來源：個人開發日誌 2026-11-22 · Electron 專案依賴修復 · 3 個 high alert（#44 #14 #15）· PR #94
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Bobo Labs</span>
+      <span>Built by hand. No frameworks.</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="article.js" defer></script>
+</body>
+</html>

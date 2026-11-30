@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>殖利率法合理股價怎麼算？股利除以目標殖利率（年配2.4元實例）· Bobo Labs</title>
+  <meta name="description" content="殖利率法合理股價 = 每股年股利 ÷ 目標殖利率。用年配 2.4 元算出 4%、5%、6% 對應的昂貴價、合理價、便宜價，再看股利怎麼取、目標殖利率怎麼訂才不會算歪。" />
+  <meta property="og:title" content="殖利率法合理股價怎麼算？股利除以目標殖利率" />
+  <meta property="og:description" content="年配 2.4 元，目標殖利率 5% 的合理價是 48 元。拆解公式、敏感度、股利取值與常見誤用，附 ∑ Calc Pro 互動試算。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://labs.moneyai168.com/formulas/dividend-yield-fair-price.html" />
+  <link rel="canonical" href="https://labs.moneyai168.com/formulas/dividend-yield-fair-price.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../writing/article.css" />
+  <link rel="stylesheet" href="formula.css" />
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "TechArticle", "headline": "殖利率法合理股價怎麼算？股利除以目標殖利率", "url": "https://labs.moneyai168.com/formulas/dividend-yield-fair-price.html", "datePublished": "2026-11-29", "inLanguage": "zh-Hant", "isPartOf": { "@type": "WebSite", "name": "Bobo Labs", "url": "https://labs.moneyai168.com/" } }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://labs.moneyai168.com/" },
+    { "@type": "ListItem", "position": 2, "name": "公式庫", "item": "https://labs.moneyai168.com/formulas/" },
+    { "@type": "ListItem", "position": 3, "name": "殖利率法合理股價", "item": "https://labs.moneyai168.com/formulas/dividend-yield-fair-price.html" }
+  ] }
+  </script>
+  <script type="application/json" id="formula-check">
+{
+"expr":"D / y",
+"cases":[
+{"input":{"D":2.4,"y":0.05},"expect":48,"tol":1e-9,"text":"48"},
+{"input":{"D":2.4,"y":0.06},"expect":40,"tol":1e-9,"text":"40"},
+{"input":{"D":2.4,"y":0.04},"expect":60,"tol":1e-9,"text":"60"},
+{"input":{"D":2.4,"y":0.08},"expect":30,"tol":1e-9,"text":"30"},
+{"expr":"(D / yb) / (D / ya) - 1","input":{"D":2.4,"ya":0.05,"yb":0.04},"expect":0.25,"scale":100,"tol":1e-6,"text":"25"},
+{"expr":"1 - (D / yb) / (D / ya)","input":{"D":2.4,"ya":0.05,"yb":0.06},"expect":0.1666666667,"scale":100,"tol":1e-6,"text":"16.67"},
+{"expr":"(F - P) / F","input":{"F":48,"P":42},"expect":0.125,"scale":100,"tol":1e-6,"text":"12.5"},
+{"expr":"F / P - 1","input":{"F":48,"P":42},"expect":0.1428571429,"scale":100,"tol":1e-6,"text":"14.29"},
+{"expr":"D / P","input":{"D":2.4,"P":42},"expect":0.05714285714,"scale":100,"tol":1e-6,"text":"5.71"},
+{"expr":"D / P","input":{"D":2.4,"P":55},"expect":0.04363636364,"scale":100,"tol":1e-6,"text":"4.36"},
+{"input":{"D":1.8,"y":0.05},"expect":36,"tol":1e-9,"text":"36"},
+{"expr":"1 - D2 / D1","input":{"D1":2.4,"D2":1.8},"expect":0.25,"scale":100,"tol":1e-6,"text":"25"},
+{"expr":"D1 / y - D2 / y","input":{"D1":2.4,"D2":1.8,"y":0.05},"expect":12,"tol":1e-9,"text":"12"},
+{"input":{"D":2.0,"y":0.05},"expect":40,"tol":1e-9,"text":"40"},
+{"expr":"(D1 + D2 + D3) / 3","input":{"D1":2.1,"D2":2.4,"D3":2.7},"expect":2.4,"tol":1e-9,"text":"2.4"},
+{"input":{"D":2.1,"y":0.05},"expect":42,"tol":1e-9,"text":"42"},
+{"input":{"D":2.7,"y":0.05},"expect":54,"tol":1e-9,"text":"54"},
+{"expr":"(D / y) / (E / y) - 1","input":{"D":2.7,"E":2.4,"y":0.05},"expect":0.125,"scale":100,"tol":1e-6,"text":"12.5"},
+{"expr":"D / (r - g)","input":{"D":2.4,"r":0.07,"g":0.02},"expect":48,"tol":1e-9,"text":"48"},
+{"expr":"D / y","input":{"D":2.4,"y":5},"expect":0.48,"tol":1e-9,"text":"0.48"},
+{"expr":"D / EPS","input":{"D":2.4,"EPS":3.2},"expect":0.75,"scale":100,"tol":1e-6,"text":"75"},
+{"expr":"D * S","input":{"D":2.4,"S":10000},"expect":24000,"tol":1e-6,"text":"24,000"},
+{"expr":"(D / y) * S","input":{"D":2.4,"y":0.05,"S":10000},"expect":480000,"tol":1e-6,"text":"480,000"}
+]
+}
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark">∑</span><span class="brand-name">Bobo&nbsp;Labs</span></a><nav aria-label="主導覽"><ul class="nav-list"><li><a href="/#work">Work</a></li><li><a href="/#writing">Writing</a></li><li><a href="/formulas/">Formulas</a></li><li><a href="/#contact">Contact</a></li></ul></nav></div></header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/formulas/">← 回 Formula Library</a>
+      <p class="article-eyebrow">Formula · 金融 · #116 <span class="formula-tier formula-tier--pro">Pro</span></p>
+      <h1 class="article-title">殖利率法合理股價怎麼算？股利除以目標殖利率</h1>
+      <p class="article-meta">
+        <span class="article-meta-author">Amy</span>
+        <span class="article-meta-sep">·</span>
+        <span>2026-11-29</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time" data-reading-time>—</span>
+      </p>
+      <p class="article-lede">
+        一檔股票每年配 2.4 元，你希望買進後的現金殖利率有 5%，最多該付多少錢？
+        答案是 2.4 ÷ 0.05 = <strong>48</strong> 元。這是「股息殖利率」公式的反向用法：
+        不是看價格算殖利率，而是先決定殖利率，反推價格上限。
+      </p>
+
+      <div class="article-body">
+        <div class="formula-box">
+          <div class="formula-box-eq">合理股價 = 每股年股利 D ÷ 目標殖利率 y</div>
+          <div class="formula-box-note">D 每股年現金股利 · y 目標殖利率（計算時用小數，0.05 = 5%） · 結果為元／股</div>
+        </div>
+
+        <table class="formula-vars">
+          <thead><tr><th>變數</th><th>意義</th><th>單位</th><th>典型值</th></tr></thead>
+          <tbody>
+            <tr><td>D</td><td>預期未來一年可領到的每股現金股利</td><td>元／股</td><td>2.4</td></tr>
+            <tr><td>y</td><td>自己要求的最低現金殖利率</td><td>%</td><td>4%–6%</td></tr>
+            <tr><td>合理股價</td><td>在該殖利率要求下，願意付的最高價</td><td>元／股</td><td>48</td></tr>
+          </tbody>
+        </table>
+
+        <h2>公式從哪來？就是殖利率公式移項</h2>
+        <p>
+          股息殖利率 = D ÷ P。兩邊同乘 P、再同除以殖利率，得 P = D ÷ y。
+          沒有新的數學，只是把「問價格能換多少殖利率」改成「問要多少殖利率才肯出這個價」。
+          殖利率的基本定義見 <a href="/formulas/dividend-yield.html">股息殖利率怎麼算</a>。
+        </p>
+        <p>
+          和估值理論的關係：股利永遠不成長的股票，價值等於 D ÷ 要求報酬率，
+          這就是永續年金的現值（<a href="/formulas/present-value.html">現值</a>的特例）。
+          若股利每年成長 g，公式變成 D ÷ (r − g)。年配 2.4 元、要求報酬 7%、成長 2%，
+          結果是 2.4 ÷ 0.05 = <strong>48</strong> 元，和 5% 目標殖利率算出的價格一樣：
+          殖利率法等於把「要求報酬率減成長率」直接當成一個目標殖利率。
+        </p>
+
+        <h2>用真實數字算一遍：年配 2.4 元的三種價位</h2>
+        <p>
+          台灣投資人常把目標殖利率設成 4%、5%、6% 三檔，對應昂貴價、合理價、便宜價。
+          這是流傳的經驗法則，不是公認的標準，三檔怎麼定取決於自己的報酬要求與利率環境。
+        </p>
+        <table class="formula-vars">
+          <thead><tr><th>目標殖利率</th><th>算式</th><th>價格（元）</th></tr></thead>
+          <tbody>
+            <tr><td>4%（昂貴價）</td><td>2.4 ÷ 0.04</td><td>60</td></tr>
+            <tr><td>5%（合理價）</td><td>2.4 ÷ 0.05</td><td>48</td></tr>
+            <tr><td>6%（便宜價）</td><td>2.4 ÷ 0.06</td><td>40</td></tr>
+          </tbody>
+        </table>
+        <p>
+          若現價 42 元，現在的殖利率是 2.4 ÷ 42 = <strong>5.71</strong>%，高於 5% 的門檻，
+          低於合理價 48 元。距離合理價有 (48 − 42) ÷ 48 = <strong>12.5</strong>% 的價差空間，
+          換個角度，漲到合理價需要 48 ÷ 42 − 1 = <strong>14.29</strong>%。
+          若現價 55 元，殖利率只剩 <strong>4.36</strong>%，已落在 4% 與 5% 之間偏貴的一側。
+        </p>
+        <p>
+          換成金額：買 10 張（10,000 股），一年股利 2.4 × 10,000 = <strong>24,000</strong> 元；
+          以合理價 48 元買進，成本 48 × 10,000 = <strong>480,000</strong> 元，24,000 ÷ 480,000 = 5%，正好回到目標。
+        </p>
+
+        <h2>目標殖利率差 1 個百分點，價格差多少？</h2>
+        <p>
+          價格與 y 成反比，y 越小越敏感。目標從 5% 降到 4%，價格從 48 升到 60，
+          多了 <strong>25</strong>%；從 5% 升到 6%，價格從 48 降到 40，少了 <strong>16.67</strong>%。
+          同樣差 1 個百分點，向下調的影響比向上調大。若要求拉高到 8%，價格只剩 2.4 ÷ 0.08 = <strong>30</strong> 元。
+        </p>
+        <p>
+          實務含意：目標殖利率不是精確值，是一個區間。拿一個數字當「合理價」會製造假精確，
+          用 4%–6% 的價格帶（40–60 元）看現價落在哪裡，比盯著 48 這一個點更誠實。
+          資金成本變動、無風險利率調整時，y 要重估，舊算出來的價格不能沿用。
+        </p>
+
+        <h2>股利 D 怎麼取？三個最常見的偏差</h2>
+        <p>
+          公式簡單，誤差幾乎都來自 D。<strong>單年取值</strong>：近三年股利為 2.1、2.4、2.7 元，
+          平均 = (2.1 + 2.4 + 2.7) ÷ 3 = <strong>2.4</strong> 元。用最高的一年 2.7 元算，
+          合理價 = 2.7 ÷ 0.05 = <strong>54</strong> 元，比平均值的 48 元高 <strong>12.5</strong>%；
+          用最低的 2.1 元則是 <strong>42</strong> 元。同一家公司，只因挑哪一年，價格就差 12 元。
+        </p>
+        <p>
+          <strong>混入非常態股利</strong>：若 2.4 元其中 2.0 元是常態配息、0.4 元是出售資產的特別股利，
+          只該用 2.0 元，合理價 = 2.0 ÷ 0.05 = <strong>40</strong> 元，不是 48 元。
+          非經常性收入不會年年有，把它資本化（除以殖利率）等於假設它永遠會來。
+        </p>
+        <p>
+          <strong>忽略配息可持續性</strong>：若 EPS 為 3.2 元，配息率 = 2.4 ÷ 3.2 = <strong>75</strong>%，
+          還有緩衝。若公司減配到 1.8 元（降 <strong>25</strong>%），合理價掉到 1.8 ÷ 0.05 = <strong>36</strong> 元，
+          比原先少 <strong>12</strong> 元。股利降幅會原封不動傳到價格：D 降 25%，價格也降 25%。
+        </p>
+
+        <div class="formula-callout">
+          <div class="formula-callout-title">⚠️ 常見錯誤</div>
+          <p style="margin: 0;">
+            <strong>目標殖利率的單位搞混</strong>：手算時 5% 要寫成 0.05。若把 5 直接放進分母，
+            2.4 ÷ 5 = <strong>0.48</strong> 元，差了 100 倍。∑ Calc 的目標殖利率欄位以百分比輸入，
+            填 5 即可，不要填 0.05。
+            <br /><br />
+            <strong>把合理價當成買進訊號</strong>：這條公式只回答「在這個股利與殖利率要求下，價格上限是多少」，
+            不評估公司獲利能力、產業循環與股利能否延續。D 一旦變動，算出來的價格就失效。
+          </p>
+        </div>
+
+        <h2>動手算算看</h2>
+        <p>
+          ∑ Calc Pro 提供殖利率法合理股價的互動計算：「每股股利（年）」填 2.4、
+          「目標殖利率 %」填 5，按「計算」得到 48（元）。
+        </p>
+      </div>
+
+      <div class="formula-interactive">
+        <div class="formula-interactive-head">
+          <span class="formula-interactive-title">∑ Calc · 殖利率法合理股價 #116</span>
+          <a class="formula-interactive-link" href="https://boboidvtw.github.io/?formula=116&utm_source=bobolabs&utm_medium=formula_article&utm_campaign=formula_lib" target="_blank" rel="noopener">在 ∑ Calc 開啟 ↗</a>
+        </div>
+        <iframe src="https://boboidvtw.github.io/?embed=1&formula=116" title="殖利率法合理股價互動計算機" loading="lazy"></iframe>
+      </div>
+
+      <div class="formula-related">
+        <div class="formula-related-title">延伸閱讀</div>
+        <ul>
+          <li><a href="/formulas/dividend-yield.html">股息殖利率 — 本文公式的正向版本</a></li>
+          <li><a href="/formulas/price-earnings-ratio.html">本益比 P/E — 另一種用盈餘推估價格的角度</a></li>
+          <li><a href="/formulas/present-value.html">現值 — 永續年金估值的數學根源</a></li>
+          <li><a href="/formulas/dividend-reinvestment-future-value.html">配息再投入終值 — 股利再投入 20 年的結果</a></li>
+        </ul>
+      </div>
+
+      <div class="article-foot">
+        來源：殖利率定義依一般財務分析慣例（年現金股利／股價）· 永續年金與股利成長模型依公司財務教科書定義 ·
+        4%、5%、6% 三檔為市場流傳經驗法則，非標準 · 本文數字均以 D/y 及其衍生式實算並通過站台數值驗算腳本 ·
+        股價、股利、EPS 為示範假設值 · 全文僅作數學說明，不構成投資建議。
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 Bobo Labs · <a href="/">labs.moneyai168.com</a></p></div></footer>
+
+  <script src="../writing/article.js" defer></script>
+</body>
+</html>
