@@ -19,6 +19,11 @@ CNAME               Custom domain (labs.moneyai168.com)
 ```
 
 ## Changelog / 變更紀錄
+- **2026-11-30**（今日）— 由 /bobo-autopublish 全自主發布 2 篇文章：
+  `formulas/dividend-yield-fair-price.html`（#116 · 金融 · Pro，殖利率法合理股價，年配 2.4 元 5% → 48 元）、`2026-11-22-dependabot-dismissed-alerts.html`（被 auto-dismiss 的 3 個 high 警示逐一查過）。
+  Writing 區依時間倒序插入；Formula 卡片由 placeholder 轉為連結、分類計數不變（Tier 一致）。
+  通過 QA gate（紅線/結構/佔位/不覆蓋/LLM自評/數值驗算）自動上線。
+  Auto-published 2 drafts from _pending/ via /bobo-autopublish on 2026-11-30.
 - **2026-11-29**（今日）— 由 /bobo-autopublish 全自主發布 2 篇文章：
   `formulas/dividend-reinvestment-future-value.html`（#114 · 金融 · Pro，配息再投入終值，100 萬 20 年 → 3,957,412）、`2026-11-25-epoch-rts-16-ages.html`（RTS 時代擴到 16 個、AI 升級優先度卡死）。
   Writing 區依時間倒序插入；Formula 卡片由 placeholder 轉為連結、分類計數不變（Tier 一致）。
