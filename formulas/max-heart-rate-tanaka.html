@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>最大心率怎麼算？Tanaka 公式 208−0.7×年齡（40歲實例）· Bobo Labs</title>
+  <meta name="description" content="最大心率怎麼算？Tanaka 公式是 208 − 0.7 × 年齡。本文以 40 歲、60 歲實例逐步計算，對照 220 − 年齡 在 20 到 80 歲差多少，並說明如何代入 Karvonen 心率儲備法。" />
+  <meta property="og:title" content="最大心率怎麼算？Tanaka 公式 208−0.7×年齡" />
+  <meta property="og:description" content="Tanaka 最大心率公式拆解，對照 220−年齡 在各年齡的落差，與 Karvonen 代入範例。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://labs.moneyai168.com/formulas/max-heart-rate-tanaka.html" />
+  <link rel="canonical" href="https://labs.moneyai168.com/formulas/max-heart-rate-tanaka.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../writing/article.css" />
+  <link rel="stylesheet" href="formula.css" />
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "TechArticle", "headline": "最大心率怎麼算？Tanaka 公式 208−0.7×年齡", "url": "https://labs.moneyai168.com/formulas/max-heart-rate-tanaka.html", "datePublished": "2026-12-01", "inLanguage": "zh-Hant", "isPartOf": { "@type": "WebSite", "name": "Bobo Labs", "url": "https://labs.moneyai168.com/" } }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://labs.moneyai168.com/" },
+    { "@type": "ListItem", "position": 2, "name": "公式庫", "item": "https://labs.moneyai168.com/formulas/" },
+    { "@type": "ListItem", "position": 3, "name": "最大心率（Tanaka）", "item": "https://labs.moneyai168.com/formulas/max-heart-rate-tanaka.html" }
+  ] }
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+  <script type="application/json" id="formula-check">
+  {
+    "expr": "208 - 0.7 * a",
+    "cases": [
+    {"expr": "208 - 0.7 * a", "input": {"a": 20}, "expect": 194, "tol": 0.001, "text": "194"},
+    {"expr": "208 - 0.7 * a", "input": {"a": 30}, "expect": 187, "tol": 0.001, "text": "187"},
+    {"expr": "208 - 0.7 * a", "input": {"a": 40}, "expect": 180, "tol": 0.001, "text": "180"},
+    {"expr": "208 - 0.7 * a", "input": {"a": 50}, "expect": 173, "tol": 0.001, "text": "173"},
+    {"expr": "208 - 0.7 * a", "input": {"a": 60}, "expect": 166, "tol": 0.001, "text": "166"},
+    {"expr": "208 - 0.7 * a", "input": {"a": 70}, "expect": 159, "tol": 0.001, "text": "159"},
+    {"expr": "208 - 0.7 * a", "input": {"a": 80}, "expect": 152, "tol": 0.001, "text": "152"},
+    {"expr": "220 - a", "input": {"a": 20}, "expect": 200, "tol": 0.001, "text": "200"},
+    {"expr": "220 - a", "input": {"a": 30}, "expect": 190, "tol": 0.001, "text": "190"},
+    {"expr": "220 - a", "input": {"a": 50}, "expect": 170, "tol": 0.001, "text": "170"},
+    {"expr": "220 - a", "input": {"a": 60}, "expect": 160, "tol": 0.001, "text": "160"},
+    {"expr": "220 - a", "input": {"a": 70}, "expect": 150, "tol": 0.001, "text": "150"},
+    {"expr": "220 - a", "input": {"a": 80}, "expect": 140, "tol": 0.001, "text": "140"},
+    {"expr": "(220 - a) - (208 - 0.7 * a)", "input": {"a": 20}, "expect": 6, "tol": 0.001, "text": "6"},
+    {"expr": "(208 - 0.7 * a) - (220 - a)", "input": {"a": 70}, "expect": 9, "tol": 0.001, "text": "9"},
+    {"expr": "(208 - 0.7 * a) - (220 - a)", "input": {"a": 80}, "expect": 12, "tol": 0.001, "text": "12"},
+    {"expr": "208 - 0.7 * a", "input": {"a": 35}, "expect": 183.5, "tol": 0.001, "text": "183.5"},
+    {"expr": "(208 - 0.7 * a) - hr", "input": {"a": 60, "hr": 65}, "expect": 101, "tol": 0.001, "text": "101"},
+    {"expr": "hr + (208 - 0.7 * a - hr) * i", "input": {"a": 60, "hr": 65, "i": 0.6}, "expect": 125.6, "tol": 0.001, "text": "125.6"},
+    {"expr": "hr + (208 - 0.7 * a - hr) * i", "input": {"a": 60, "hr": 65, "i": 0.7}, "expect": 135.7, "tol": 0.001, "text": "135.7"},
+    {"expr": "hr + (208 - 0.7 * a - hr) * i", "input": {"a": 60, "hr": 65, "i": 0.8}, "expect": 145.8, "tol": 0.001, "text": "145.8"},
+    {"expr": "(hr + (208 - 0.7 * a - hr) * i) - (hr + (220 - a - hr) * i)", "input": {"a": 60, "hr": 65, "i": 0.7}, "expect": 4.2, "tol": 0.001, "text": "4.2"},
+    {"expr": "hr + (220 - a - hr) * i", "input": {"a": 60, "hr": 65, "i": 0.7}, "expect": 131.5, "tol": 0.001, "text": "131.5"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark">∑</span><span class="brand-name">Bobo&nbsp;Labs</span></a><nav aria-label="主導覽"><ul class="nav-list"><li><a href="/#work">Work</a></li><li><a href="/#writing">Writing</a></li><li><a href="/formulas/">Formulas</a></li><li><a href="/#contact">Contact</a></li></ul></nav></div></header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/formulas/">← 回 Formula Library</a>
+      <p class="article-eyebrow">Formula · 健康 · #120 <span class="formula-tier formula-tier--free">Free</span></p>
+      <h1 class="article-title">最大心率怎麼算？Tanaka 公式 208−0.7×年齡</h1>
+      <p class="article-meta">
+        <span class="article-meta-author">Amy</span>
+        <span class="article-meta-sep">·</span>
+        <span>2026-12-01</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time" data-reading-time>—</span>
+      </p>
+      <p class="article-lede">
+        最大心率最常見的估法是 220 減年齡，但 Tanaka 等人 2001 年的整合分析給出另一條線：208 減 0.7 倍年齡。
+        40 歲兩條都得 180 下／分；到了 70 歲，前者是 150，後者是 159，差 9 下。
+        這 9 下足以讓年長者的訓練區間整格偏低。</p>
+
+      <div class="article-body">
+        <div class="formula-box">
+          <div class="formula-box-eq">HR<sub>max</sub> = 208 − 0.7 × a</div>
+          <div class="formula-box-note">a 年齡（歲）· HR<sub>max</sub> 預估最大心率（下／分）</div>
+        </div>
+
+        <table class="formula-vars">
+          <thead><tr><th>變數</th><th>意義</th><th>單位</th><th>典型值</th></tr></thead>
+          <tbody>
+            <tr><td>a</td><td>年齡，公式唯一的輸入</td><td>歲</td><td>20–80</td></tr>
+            <tr><td>208</td><td>截距：年齡為 0 時外推的心率</td><td>下／分</td><td>常數</td></tr>
+            <tr><td>0.7</td><td>斜率：每長一歲，最大心率下降的量</td><td>下／分／歲</td><td>常數</td></tr>
+            <tr><td>HR<sub>max</sub></td><td>預估最大心率</td><td>下／分</td><td>計算結果</td></tr>
+          </tbody>
+        </table>
+
+        <h2>40 歲的最大心率是幾下？一步算完</h2>
+        <p>
+          代入 a = 40：0.7 × 40 = 28，208 − 28 = <strong>180</strong> 下／分。
+          換一個非整十的年齡驗證流程：35 歲是 0.7 × 35 = 24.5，208 − 24.5 = <strong>183.5</strong> 下／分。
+          公式輸出可以帶小數，實務上四捨五入到整數即可，因為它本來就只是預估值。
+        </p>
+
+        <h2>20 到 80 歲逐格算：Tanaka 與 220 − 年齡差多少？</h2>
+        <p>
+          每增加 10 歲，Tanaka 公式下降 0.7 × 10 = <strong>7</strong> 下，220 − 年齡 則固定下降 10 下。
+          斜率不同，所以兩條線只在 40 歲交會：
+        </p>
+        <table class="formula-vars">
+          <thead><tr><th>年齡</th><th>Tanaka：208 − 0.7a</th><th>Fox：220 − a</th></tr></thead>
+          <tbody>
+            <tr><td>20</td><td>194</td><td>200</td></tr>
+            <tr><td>30</td><td>187</td><td>190</td></tr>
+            <tr><td>40</td><td>180</td><td>180</td></tr>
+            <tr><td>50</td><td>173</td><td>170</td></tr>
+            <tr><td>60</td><td>166</td><td>160</td></tr>
+            <tr><td>70</td><td>159</td><td>150</td></tr>
+            <tr><td>80</td><td>152</td><td>140</td></tr>
+          </tbody>
+        </table>
+        <p>
+          20 歲時 220 − 年齡 比 Tanaka 高 <strong>6</strong> 下；70 歲時比 Tanaka 低 <strong>9</strong> 下；
+          80 歲落差擴大到 <strong>12</strong> 下。年輕人用舊公式會把上限設太高，年長者則設太低。
+        </p>
+
+        <h2>代入 Karvonen：60 歲、靜止心率 65 的區間</h2>
+        <p>
+          最大心率本身不是訓練目標，通常要再配上強度。Karvonen 心率儲備法為
+          THR = HR<sub>rest</sub> + (HR<sub>max</sub> − HR<sub>rest</sub>) × i，其中 i 是小數強度。
+          以 60 歲、靜止心率 65 為例：Tanaka 的 HR<sub>max</sub> 是 166，
+          心率儲備 = 166 − 65 = <strong>101</strong> 下／分。
+        </p>
+        <table class="formula-vars">
+          <thead><tr><th>強度 i</th><th>目標心率 THR（下／分）</th></tr></thead>
+          <tbody>
+            <tr><td>60%</td><td>125.6</td></tr>
+            <tr><td>70%</td><td>135.7</td></tr>
+            <tr><td>80%</td><td>145.8</td></tr>
+          </tbody>
+        </table>
+        <p>
+          若改用 220 − 年齡（HR<sub>max</sub> = 160）算 70%，得 65 + 95 × 0.7 = <strong>131.5</strong>，
+          與 Tanaka 的 135.7 差 <strong>4.2</strong> 下。差距比最大心率本身的 6 下小，
+          因為靜止心率那一段兩邊相同，只有儲備部分受強度折減。
+        </p>
+
+        <div class="formula-callout">
+          <div class="formula-callout-title">⚠️ 常見錯誤</div>
+          <p style="margin: 0;">
+            <strong>把 Tanaka 當成實測值</strong>。它是族群迴歸線，不是你的最大心率。
+            Robergs 與 Landwehr（2002）指出，個體與公式的標準差約 10 到 12 下／分，
+            同齡兩人相差 20 下以上並不罕見。想知道自己的值，只能靠分級運動測試（在醫療或運動科學監督下）。
+            <strong>另一個錯誤是混用公式</strong>：教練的強度百分比若以 220 − 年齡 為基準，
+            你卻用 Tanaka 算，70 歲的人會被推高 9 下。
+          </p>
+        </div>
+
+        <h2>什麼時候選哪一條？</h2>
+        <p>
+          Tanaka 的樣本涵蓋 351 篇研究、18,712 位健康受試者，年齡範圍較廣，
+          對 40 歲以上族群的偏差較小；220 − 年齡 計算最簡單，穿戴裝置普遍採用。
+          兩者都不適用於服用 β 阻斷劑、有心血管疾病或其他影響心律的狀況，這些情況請依醫師指示。
+          想看以 220 − 年齡 為基礎的完整區間表，可參考
+          <a href="/formulas/target-heart-rate.html">目標心率</a> 一文。
+        </p>
+
+        <h2>動手算算看</h2>
+        <p>下面是 ∑ Calc 最大心率（Tanaka）計算機。在「年齡」欄填入歲數，按「計算」，得到該年齡的 208 − 0.7 × 年齡。例如填 40，得 180。</p>
+      </div>
+
+      <div class="formula-interactive">
+        <div class="formula-interactive-head">
+          <span class="formula-interactive-title">∑ Calc · 最大心率(Tanaka) #120</span>
+          <a class="formula-interactive-link" href="https://boboidvtw.github.io/?formula=120&utm_source=bobolabs&utm_medium=formula_article&utm_campaign=formula_lib" target="_blank" rel="noopener">在 ∑ Calc 開啟 ↗</a>
+        </div>
+        <iframe src="https://boboidvtw.github.io/?embed=1&formula=120" title="最大心率（Tanaka）互動計算機" loading="lazy"></iframe>
+      </div>
+
+      <div class="formula-related">
+        <div class="formula-related-title">延伸閱讀</div>
+        <ul>
+          <li><a href="/formulas/target-heart-rate.html">目標心率 — 運動心率區間公式拆解</a></li>
+          <li><a href="/formulas/bmr.html">BMR 基礎代謝率 — 不動也要燒的熱量</a></li>
+          <li><a href="/formulas/tdee.html">TDEE 每日總消耗 — BMR 乘活動係數</a></li>
+        </ul>
+      </div>
+
+      <div class="article-foot">
+        <h2>來源與定義出處</h2>
+        <ul>
+          <li>Tanaka H, Monahan KD, Seals DR. "Age-predicted maximal heart rate revisited." <em>Journal of the American College of Cardiology</em>, 2001; 37(1): 153–156.</li>
+          <li>Fox SM, Naughton JP, Haskell WL. "Physical activity and the prevention of coronary heart disease." <em>Annals of Clinical Research</em>, 1971; 3(6): 404–432.</li>
+          <li>Karvonen MJ, Kentala E, Mustala O. "The effects of training on heart rate: a longitudinal study." <em>Annales Medicinae Experimentalis et Biologiae Fenniae</em>, 1957; 35(3): 307–315.</li>
+          <li>Robergs RA, Landwehr R. "The surprising history of the HRmax = 220−age equation." <em>Journal of Exercise Physiology Online</em>, 2002; 5(2): 1–10.</li>
+        </ul>
+        <p>本文為公式說明，不構成醫療建議。有心血管疾病、服用心率藥物或懷孕者，運動強度請依醫師指示。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 Bobo Labs · <a href="/">labs.moneyai168.com</a></p></div></footer>
+
+  <script src="../writing/article.js" defer></script>
+</body>
+</html>
