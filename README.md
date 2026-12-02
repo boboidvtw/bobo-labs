@@ -19,6 +19,11 @@ CNAME               Custom domain (labs.moneyai168.com)
 ```
 
 ## Changelog / 變更紀錄
+- **2026-12-02**（今日）— 由 /bobo-autopublish 全自主發布 1 篇文章：
+  `formulas/max-heart-rate-tanaka.html`（#120 · 健康 · Free，Tanaka 最大心率 208−0.7×年齡 對照 220−年齡，附 Karvonen 代入）。
+  Formula 卡片由 placeholder 轉為連結、分類計數不動（Tier 一致）。
+  通過 QA gate（紅線/結構/佔位/不覆蓋/LLM自評/數值驗算）自動上線。
+  Auto-published 1 draft from _pending/ via /bobo-autopublish on 2026-12-02.
 - **2026-12-01**（今日）— 由 /bobo-autopublish 全自主發布 1 篇文章：
   `formulas/waist-hip-ratio.html`（#119 · 健康 · Free，腰臀比 WHR = 腰圍 / 臀圍，腰 80 臀 100 → 0.8，WHO 切點男 0.90 / 女 0.85）。
   Formula 卡片由 placeholder 轉為連結、分類計數不變（Tier 一致）。
