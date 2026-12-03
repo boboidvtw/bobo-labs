@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理想體重怎麼算？BMI 22 公式拆解（身高170公分實例） · Bobo Labs</title>
+  <meta name="description" content="理想體重怎麼算？最常見的做法是用 BMI 22 反推：理想體重 = 22 × (身高公尺)²。本文用 170 公分實算 63.58 公斤，對照 BMI 24 上限與 Devine 公式，並說明這個數字能與不能回答什麼。" />
+  <meta property="og:title" content="理想體重怎麼算？BMI 22 公式拆解（身高170公分實例）" />
+  <meta property="og:description" content="理想體重 = 22 × (h/100)²，170 公分實算 63.58 公斤，附 BMI 正常範圍與 Devine 公式對照。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://labs.moneyai168.com/formulas/ideal-body-weight.html" />
+  <link rel="canonical" href="https://labs.moneyai168.com/formulas/ideal-body-weight.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../writing/article.css" />
+  <link rel="stylesheet" href="formula.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "理想體重怎麼算？BMI 22 公式拆解（身高170公分實例）",
+    "url": "https://labs.moneyai168.com/formulas/ideal-body-weight.html",
+    "datePublished": "2026-12-02",
+    "inLanguage": "zh-Hant",
+    "isPartOf": { "@type": "WebSite", "name": "Bobo Labs", "url": "https://labs.moneyai168.com/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://labs.moneyai168.com/" },
+    { "@type": "ListItem", "position": 2, "name": "公式庫", "item": "https://labs.moneyai168.com/formulas/" },
+    { "@type": "ListItem", "position": 3, "name": "理想體重（BMI 22）", "item": "https://labs.moneyai168.com/formulas/ideal-body-weight.html" }
+  ] }
+  </script>
+  <script type="application/json" id="formula-check">
+  {
+    "expr": "22 * (h/100) ** 2",
+    "cases": [
+    {"input": {"h": 150}, "expect": 49.5, "tol": 0.001, "text": "49.5"},
+    {"input": {"h": 160}, "expect": 56.32, "tol": 0.001, "text": "56.32"},
+    {"input": {"h": 170}, "expect": 63.58, "tol": 0.001, "text": "63.58"},
+    {"input": {"h": 180}, "expect": 71.28, "tol": 0.001, "text": "71.28"},
+    {"input": {"h": 190}, "expect": 79.42, "tol": 0.001, "text": "79.42"},
+    {"expr": "18.5*(h/100)**2", "input": {"h": 160}, "expect": 47.36, "tol": 0.001, "text": "47.36"},
+    {"expr": "24*(h/100)**2", "input": {"h": 160}, "expect": 61.44, "tol": 0.001, "text": "61.44"},
+    {"expr": "24*(h/100)**2", "input": {"h": 170}, "expect": 69.36, "tol": 0.001, "text": "69.36"},
+    {"expr": "2*(h/100)**2", "input": {"h": 170}, "expect": 5.78, "tol": 0.001, "text": "5.78"},
+    {"expr": "(h/100)**2", "input": {"h": 170}, "expect": 2.89, "tol": 0.001, "text": "2.89"},
+    {"expr": "22*((h+1)/100)**2 - 22*(h/100)**2", "input": {"h": 170}, "expect": 0.7502, "tol": 0.01, "text": "0.75"},
+    {"expr": "50 + 2.3*(h/2.54 - 60)", "input": {"h": 170}, "expect": 65.9386, "tol": 0.01, "text": "65.94"},
+    {"expr": "50 + 2.3*(h/2.54 - 60) - 22*(h/100)**2", "input": {"h": 170}, "expect": 2.3586, "tol": 0.01, "text": "2.36"},
+    {"expr": "50 + 2.3*(h/2.54 - 60)", "input": {"h": 150}, "expect": 47.826, "tol": 0.01, "text": "47.83"},
+    {"expr": "50 + 2.3*(h/2.54 - 60)", "input": {"h": 190}, "expect": 84.047, "tol": 0.01, "text": "84.05"},
+    {"input": {"h": 1.7}, "expect": 0.006358, "tol": 1e-06, "text": "0.006358"}
+    ]
+  }
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span class="brand-mark">∑</span><span class="brand-name">Bobo&nbsp;Labs</span></a>
+      <nav aria-label="主導覽"><ul class="nav-list"><li><a href="/#work">Work</a></li><li><a href="/#writing">Writing</a></li><li><a href="/formulas/">Formulas</a></li><li><a href="/#contact">Contact</a></li></ul></nav>
+    </div>
+  </header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/formulas/">← 回 Formula Library</a>
+      <p class="article-eyebrow">Formula · 健康 · #122 <span class="formula-tier formula-tier--free">Free</span></p>
+      <h1 class="article-title">理想體重怎麼算？BMI 22 公式拆解（身高 170 公分實例）</h1>
+      <p class="article-meta">
+        <span class="article-meta-author">Amy</span>
+        <span class="article-meta-sep">·</span>
+        <span>2026-12-02</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time" data-reading-time>—</span>
+      </p>
+      <p class="article-lede">
+        「我這個身高，體重幾公斤算剛好？」最常見的算法只有一行：把 BMI 固定在 22，再反推體重。
+        這個公式簡單到可以心算，但它到底算出了什麼、為什麼選 22、和其他公式差多少，多數文章只丟一個數字。
+        本文用身高 170 公分一路算到底，並交代這個數字的適用邊界。
+      </p>
+
+      <div class="article-body">
+        <div class="formula-box">
+          <div class="formula-box-eq">理想體重 = 22 × (h/100)²</div>
+          <div class="formula-box-note">h 為身高（公分）· 結果單位 公斤（kg）· 22 為目標 BMI（kg/m²）</div>
+        </div>
+
+        <table class="formula-vars">
+          <thead><tr><th>符號</th><th>意義</th><th>單位</th><th>典型值</th></tr></thead>
+          <tbody>
+            <tr><td>h</td><td>身高</td><td>cm（式中 /100 換成公尺）</td><td>成人約 150–190</td></tr>
+            <tr><td>22</td><td>目標 BMI（固定常數）</td><td>kg/m²</td><td>22</td></tr>
+            <tr><td>理想體重</td><td>使 BMI 恰為 22 的體重</td><td>kg</td><td>約 49.5–79.4（對應 h = 150–190）</td></tr>
+          </tbody>
+        </table>
+
+        <h2>這條公式是怎麼從 BMI 反推出來的？</h2>
+        <p>
+          BMI 的定義是 BMI = 體重 ÷ 身高²（身高以公尺計）。把等式兩邊同乘身高²，就得到體重 = BMI × 身高²。
+          理想體重公式只是把 BMI 這個變數鎖定成 22，再用身高公分除以 100 換成公尺。
+          換句話說，它不是另一套獨立的生理模型，而是 BMI 的「反函數」：BMI 告訴你現在在哪裡，理想體重告訴你 BMI 剛好 22 時體重該是多少。
+          BMI 的來歷與盲點見 <a href="/formulas/bmi.html">BMI 身體質量指數</a>。
+        </p>
+        <p>
+          因為身高是平方項，理想體重和身高的關係是<strong>曲線而非直線</strong>：身高每多一公分，增加的體重並不固定，越高的人每公分「多出來」的體重越大。
+          以 170 公分為基準，再高 1 公分，理想體重約增加 0.75 公斤。
+        </p>
+
+        <h2>為什麼偏偏是 22？</h2>
+        <p>
+          22 並非自然常數，而是流行病學上的經驗選擇。日本肥胖學會長期以 BMI 22 作為「標準體重」的基準，
+          理由是在日本的健檢資料中，BMI 22 附近的族群疾病罹患率最低（高血壓、血脂異常、肝功能異常、血糖異常等的合併率）。
+          這是特定族群的統計，用在其他族群時只能當作參考點，不是每個人的最適值。
+        </p>
+
+        <h2>用真實數字算一遍：身高 170 公分</h2>
+        <p>
+          代入 h = 170：先換公尺 170 ÷ 100 = 1.7，平方得 2.89，再乘 22，理想體重 = 63.58 公斤。
+        </p>
+        <p>
+          不同身高的結果如下，全部用同一條公式算出：
+        </p>
+        <table class="formula-vars">
+          <thead><tr><th>身高 h (cm)</th><th>(h/100)²</th><th>理想體重 (kg)</th></tr></thead>
+          <tbody>
+            <tr><td>150</td><td>2.25</td><td>49.5</td></tr>
+            <tr><td>160</td><td>2.56</td><td>56.32</td></tr>
+            <tr><td>170</td><td>2.89</td><td>63.58</td></tr>
+            <tr><td>180</td><td>3.24</td><td>71.28</td></tr>
+            <tr><td>190</td><td>3.61</td><td>79.42</td></tr>
+          </tbody>
+        </table>
+        <p>
+          身高從 150 拉到 190 公分，理想體重從 49.5 增加到 79.42 公斤。
+          體重隨身高「加速」成長，所以不能用「每高 1 公分加 1 公斤」這類直線口訣估算。
+        </p>
+
+        <h2>理想體重只是一個點，健康範圍是一段區間</h2>
+        <p>
+          把公式裡的 22 換成 BMI 正常範圍的兩端，就得到體重的合理區間。以 160 公分為例：
+          BMI 18.5 對應 47.36 公斤，BMI 24 對應 61.44 公斤，而 BMI 22 的理想體重 56.32 公斤落在其中。
+          換成 170 公分，BMI 24 的上緣是 69.36 公斤，和理想體重 63.58 公斤相差 5.78 公斤；
+          身高 170 公分時 BMI 每變動 1，體重就變動 2.89 公斤，這個差距正是 (h/100)²。
+        </p>
+        <p>
+          實務上更有意義的問法是「我的體重落在區間的哪裡」，而不是「我離單一數字差幾公斤」。
+        </p>
+
+        <h2>和 Devine 公式比，差在哪裡？</h2>
+        <p>
+          另一條流傳很廣的是 Devine 公式（1974 年提出，原本用於藥物劑量估算）：男性理想體重 = 50 + 2.3 ×（身高英寸 − 60）公斤，
+          英寸由公分除以 2.54 換算。它是身高的<strong>直線</strong>函數，而 BMI 22 公式是二次曲線，兩者在中段相近、兩端分歧：
+        </p>
+        <table class="formula-vars">
+          <thead><tr><th>身高 (cm)</th><th>BMI 22 公式 (kg)</th><th>Devine 男性 (kg)</th></tr></thead>
+          <tbody>
+            <tr><td>150</td><td>49.5</td><td>47.83</td></tr>
+            <tr><td>170</td><td>63.58</td><td>65.94</td></tr>
+            <tr><td>190</td><td>79.42</td><td>84.05</td></tr>
+          </tbody>
+        </table>
+        <p>
+          170 公分時兩者差 2.36 公斤；到了 190 公分，Devine 比 BMI 22 公式高出 4 公斤以上，150 公分則反過來偏低。
+          Devine 傳統上用在臨床劑量估算，BMI 22 公式則與體檢常用的 BMI 分級一致，日常健康管理較好對照。
+        </p>
+
+        <div class="formula-callout">
+          <div class="formula-callout-title">⚠️ 常見錯誤</div>
+          <p style="margin: 0;">
+            <strong>把公分直接當公尺代入，或忘了把身高換算</strong>：公式裡的平方項要用公尺。若把 h 以「1.7」（公尺）代進
+            22 × (h/100)²，等於又除了一次 100，結果會變成 0.006358，看起來像「理想體重不到 0.01 公斤」。
+            反方向也常見：用 170 直接代入 22 × h²，會得到六位數的離譜結果。
+            輸入公分、式中除以 100，這兩步缺一不可。
+          </p>
+        </div>
+
+        <h2>什麼情況下不該拿這個數字當目標？</h2>
+        <p>
+          理想體重公式只吃一個輸入（身高），所以它看不見以下差異：
+        </p>
+        <p>
+          <strong>肌肉量與體脂</strong>：長期重訓者在相同身高下體重會明顯高於公式值，卻不代表體脂過高，可搭配 <a href="/formulas/body-fat-deurenberg.html">體脂率 Deurenberg 公式</a> 或腰臀比判讀。
+          <strong>年齡與性別</strong>：這條公式男女共用、不分年齡。
+          <strong>疾病與孕期</strong>：特定疾病、孕期、發育期的體重目標需由醫師或營養師決定。
+        </p>
+        <p>
+          若你的目的是「該吃多少」，理想體重只是起點，下一步是估算熱量需求：先用 <a href="/formulas/bmr.html">BMR 基礎代謝</a>，再乘活動係數得到 <a href="/formulas/tdee.html">TDEE 每日總消耗</a>。
+        </p>
+
+        <h2>動手算算看</h2>
+        <p>
+          下面是 ∑ Calc 的「理想體重（BMI 22）」計算機，輸入欄只有一個：身高（公分）。
+          輸入 170，按「計算」即可重現本文的 63.58（單位為公斤）。
+        </p>
+      </div>
+
+      <div class="formula-interactive">
+        <div class="formula-interactive-head">
+          <span class="formula-interactive-title">∑ Calc · 理想體重(BMI 22) #122</span>
+          <a class="formula-interactive-link" href="https://boboidvtw.github.io/?formula=122&utm_source=bobolabs&utm_medium=formula_article&utm_campaign=formula_lib" target="_blank" rel="noopener">在 ∑ Calc 開啟 ↗</a>
+        </div>
+        <iframe src="https://boboidvtw.github.io/?embed=1&formula=122" title="理想體重(BMI 22) 互動計算機" loading="lazy"></iframe>
+      </div>
+
+      <div class="formula-related">
+        <div class="formula-related-title">延伸閱讀</div>
+        <ul>
+          <li><a href="/formulas/bmi.html">BMI 身體質量指數（本公式的反函數與分級標準）</a></li>
+          <li><a href="/formulas/body-fat-deurenberg.html">體脂率 Deurenberg 公式（補強體重無法區分肌肉與脂肪）</a></li>
+          <li><a href="/formulas/waist-hip-ratio.html">腰臀比（看脂肪分布，不只看體重）</a></li>
+          <li><a href="/formulas/bmr.html">BMR 基礎代謝（體重之後的下一步：每日熱量）</a></li>
+          <li><a href="/formulas/tdee.html">TDEE 每日總消耗</a></li>
+          <li><a href="/formulas/">回 Formula Library 索引</a></li>
+        </ul>
+      </div>
+
+      <div class="article-foot">
+        <h2>來源與定義出處</h2>
+        <ul>
+          <li>BMI = 體重(kg) ÷ 身高(m)²：標準定義，詳見 <a href="/formulas/bmi.html">BMI 身體質量指數</a>。</li>
+          <li>BMI 22 作為標準體重的基準：日本肥胖學會的健檢統計慣例。</li>
+          <li>成人 BMI 正常範圍 18.5 ≤ BMI &lt; 24：台灣衛福部國民健康署標準。</li>
+          <li>Devine BJ. "Gentamicin therapy." <em>Drug Intelligence and Clinical Pharmacy</em>, 1974; 8: 650–655.</li>
+        </ul>
+        <p>本文僅為數學說明，非醫療建議。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 Bobo Labs · <a href="/">labs.moneyai168.com</a></p></div></footer>
+
+  <script src="../writing/article.js" defer></script>
+</body>
+</html>
