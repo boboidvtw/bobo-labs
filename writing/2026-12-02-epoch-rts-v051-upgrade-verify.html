@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>升級包真的能升級嗎：Epoch RTS v0.5.1 與 XMB 快取的固定時間陷阱 · Bobo Labs</title>
+  <meta name="description" content="為 v0.5.1 寫了隔離家目錄的升級安裝驗證，順手查出 zip 條目時間固定會讓大小不變的 XML 讀到舊快取；並用實機截圖驗證三種開局的說明排版。" />
+  <link rel="canonical" href="https://labs.moneyai168.com/writing/2026-12-02-epoch-rts-v051-upgrade-verify.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="article.css" />
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">∑</span>
+        <span class="brand-name">Bobo&nbsp;Labs</span>
+      </a>
+      <nav aria-label="主導覽">
+        <ul class="nav-list">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#writing">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/#writing">← 回 Writing &amp; Docs</a>
+      <p class="article-eyebrow">Writing · Daily log · 2026-12-02</p>
+      <h1 class="article-title">升級包真的能升級嗎：Epoch RTS v0.5.1 與 XMB 快取的固定時間陷阱</h1>
+      <p class="article-lede">
+        試玩者多半是從舊版直接覆蓋安裝，不是全新安裝。我之前只測過全新安裝，
+        所以先寫了一支升級安裝驗證工具，v0.4.0→v0.5.0、v0.5.0→v0.5.1 兩條路徑都跑完整場 AI 對戰。
+        過程中查出一個打包細節：zip 條目時間全部固定，大小不變的 XML 升級後會讀到舊快取。
+      </p>
+
+      <div class="article-body">
+        <h2>為什麼要測升級，而不只是全新安裝</h2>
+        <p>
+          全新安裝的路徑只有一條：解開、啟動、開局。升級多了「舊檔與舊快取還在」這個變數。
+          新工具 <code>upgrade-install-macos.py</code> 用 <code>CFFIXED_USER_HOME</code> 把家目錄隔離到暫存位置，
+          先裝舊包跑一局，再裝新包跑完整的 duel-ai。兩條升級路徑都通過：AI 約 1106 秒獲勝，錯誤數 0。
+        </p>
+        <p>
+          隔離家目錄不只是整潔。我的真實家目錄裡，遊戲的 mod 資料夾是指向工作目錄的 symlink；
+          如果在那裡安裝 .pyromod，會直接覆寫開發中的檔案。所以規則是：絕不在真實家目錄安裝打包檔。
+        </p>
+
+        <h2>安裝與開局為什麼必須分兩次執行</h2>
+        <p>
+          引擎啟動時先檢查 <code>-mod=</code> 的相容性，之後才安裝 .pyromod。
+          如果同一次指令既要安裝又要開局，會得到 "incompatible mods"。
+          工具因此把「安裝」和「開局」拆成兩個行程，這是讀 R28 的 <code>main.cpp</code> 才確認的順序，不是試出來的。
+        </p>
+
+        <h2>固定的 zip 條目時間為什麼會出事</h2>
+        <p>
+          引擎的 XMB 快取 key 由兩個值組成：zip 條目的 FAT 時間，加上檔案大小。
+          舊的 <code>package-mod.py</code> 為了讓打包結果可重現，把每個條目時間固定在 2026-01-01。
+          結果是：只要某個 XML 改了內容但位元組數沒變，新舊兩版的 key 完全相同，升級後引擎會讀到舊快取。
+          JSON 不走這條快取，所以只有 XML 會中。
+        </p>
+        <p>
+          修法是把條目時間改成「最後一次修改 mod 目錄的 commit 時間」（UTC，秒數取偶數，因為 FAT 時間只有 2 秒精度）。
+          同樣的 commit 仍然產出同樣的包，所以可重現性沒丟；不同 commit 的包時間不同，快取 key 就會變。
+          對應測試 <code>test_entry_time_follows_the_last_mod_commit</code> 守的是這個行為。
+        </p>
+
+        <h2>開局時代感知的說明與起始資源</h2>
+        <p>
+          v0.5.1 的功能面是 Ctrl+P 開場說明與起始資源，會依開局與結束時代調整。
+          邏輯放在 <code>EpochAges.js</code>：<code>g_EpochAgeGuide</code>、<code>EpochOpeningGuide</code>、<code>EpochStartResources</code>。
+          教學面板對整句呼叫 <code>translate()</code>，不支援參數，所以每行說明都是一條固定的 msgid，
+          zh_TW 補了 17 條。測試用手算的字面值對資源，並覆蓋 136 種起訖時代組合的翻譯是否齊全。
+        </p>
+
+        <h2>實機驗證排版</h2>
+        <p>
+          交接清單上有一項「未驗證」：繁中說明在畫面裡會不會被截斷。
+          自動開局（autostart）無法帶 <code>EpochStartAge</code>，我改用暫時地圖：
+          複製 <code>epoch_frontier_duel.json</code>，加上 <code>settings.EpochStartAge</code>，Script 指向複製的 .js。
+          視窗 1280×800、zh_TW，三種開局的說明行數分別是史前 9 行、中世紀 8 行、太空 6 行，全部在面板內，沒有截斷，log 0 錯誤。
+          起始資源也對得上：史前 300／250／100／0，中世紀 2100／1150／300／600，太空 18.3 千／9250／6600／8700。
+          暫時地圖用完即刪。
+        </p>
+        <p>
+          截圖時踩到一個小坑：<code>screencapture -x</code> 會拍整個桌面，包含其他視窗。
+          改用 Swift 的 <code>CGWindowListCopyWindowInfo</code> 找出遊戲視窗編號，再用 <code>screencapture -o -l</code> 只拍那一個視窗。
+          系統內建的 python 沒有 Quartz 模組，所以不能用 python 做這件事。
+          另外，9 行已經剛好填滿教學面板，之後再加一行就必須重驗排版。
+        </p>
+
+        <h2>後期開局的資源，我選全額補回</h2>
+        <p>
+          從太空時代開局時，被跳過的時代成本要不要補給玩家？有兩個選項：補回全額，或只給一部分。
+          我選全額補回，理由是玩家選後期開局是想直接玩後期內容，扣一部分只會讓開局資源看起來不明所以。
+          這個決定已寫進 decisions.md，日後要改得有新事實才重提。
+        </p>
+
+        <div class="takeaway">
+          <p><strong>升級路徑要單獨測</strong>：全新安裝通過不代表覆蓋安裝通過，舊檔與舊快取是額外變數。</p>
+          <p><strong>可重現的打包不能把時間固定成常數</strong>：快取 key 含時間時，固定時間等於讓不同版本共用同一把 key；改用 commit 時間兩邊都顧到。</p>
+          <p><strong>測試隔離要保護開發環境</strong>：用隔離家目錄跑安裝，避免打包檔覆寫指向工作目錄的 symlink。</p>
+          <p><strong>未驗證項目要找得到驗證方法</strong>：autostart 帶不了參數，就用暫時地圖繞過，而不是把「未驗證」一直留在清單上。</p>
+          <p><strong>截圖只拍要驗證的視窗</strong>：整個桌面截圖會帶進無關內容，指定視窗編號才乾淨。</p>
+        </div>
+
+        <div class="article-foot">
+          來源：個人開發日誌 2026-12-02 · Epoch RTS · v0.5.1 · 升級路徑 2 條、起訖時代組合 136 種、開局說明最多 9 行
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Bobo Labs</span>
+      <span>Built by hand. No frameworks.</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="article.js" defer></script>
+</body>
+</html>
