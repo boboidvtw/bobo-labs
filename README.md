@@ -19,6 +19,10 @@ CNAME               Custom domain (labs.moneyai168.com)
 ```
 
 ## Changelog / 變更紀錄
+- **2026-12-04** — 由 /bobo-autopublish 全自主發布 1 篇文章：
+  `2026-12-02-epoch-rts-v051-upgrade-verify.html`（升級安裝驗證與 zip 條目固定時間造成 XMB 快取誤用）。
+  Writing 區依時間倒序插入。通過 QA gate 自動上線；`karvonen-heart-rate.html` 因 QA #5 內文與自身算式矛盾留在 `_pending/`。
+  Auto-published 1 draft from _pending/ via /bobo-autopublish on 2026-12-04.
 - **2026-12-03**（今日）— 由 /bobo-autopublish 全自主發布 1 篇文章：
   `formulas/ideal-body-weight.html`（#122 · 健康 · Free，BMI 22 反推理想體重、對照 Devine 公式）。
   Formula 卡片由 placeholder 轉為連結、分類計數不動（Tier 一致）。
