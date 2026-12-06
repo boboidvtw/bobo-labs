@@ -19,6 +19,11 @@ CNAME               Custom domain (labs.moneyai168.com)
 ```
 
 ## Changelog / 變更紀錄
+- **2026-12-06** — 由 /bobo-autopublish 全自主發布 2 篇文章：
+  `formulas/coulombs-law.html`（#78 · 物理 · Pro，庫倫力 F=k·q₁q₂/r²，1 μC／10 cm 得 0.899 N）、`2026-12-04-epoch-rts-release-note-fix.html`（GitHub Release 本文單行修正與命中斷言）。
+  Writing 區依時間倒序插入；Formula 卡片由 placeholder 轉為連結、分類計數不動。
+  通過 QA gate（紅線/結構/佔位/不覆蓋/LLM自評/數值驗算）自動上線；`karvonen-heart-rate.html` 仍因 QA #5 留在 `_pending/`。
+  Auto-published 2 drafts from _pending/ via /bobo-autopublish on 2026-12-06.
 - **2026-12-04** — 由 /bobo-autopublish 全自主發布 1 篇文章：
   `2026-12-02-epoch-rts-v051-upgrade-verify.html`（升級安裝驗證與 zip 條目固定時間造成 XMB 快取誤用）。
   Writing 區依時間倒序插入。通過 QA gate 自動上線；`karvonen-heart-rate.html` 因 QA #5 內文與自身算式矛盾留在 `_pending/`。
