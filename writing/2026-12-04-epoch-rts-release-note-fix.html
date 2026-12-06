@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Release 說明跟著檔案改了嗎：Epoch RTS v0.5.0 升級步驟的單行修正 · Bobo Labs</title>
+  <meta name="description" content="本機發布說明早已改成直接覆蓋，GitHub 上的 v0.5.0 Release 本文卻沒跟上；記錄如何用單行替換加命中斷言，只改一行而不帶進本機註解。" />
+  <link rel="canonical" href="https://labs.moneyai168.com/writing/2026-12-04-epoch-rts-release-note-fix.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="article.css" />
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">∑</span>
+        <span class="brand-name">Bobo&nbsp;Labs</span>
+      </a>
+      <nav aria-label="主導覽">
+        <ul class="nav-list">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#writing">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/#writing">← 回 Writing &amp; Docs</a>
+      <p class="article-eyebrow">Writing · Daily log · 2026-12-04</p>
+      <h1 class="article-title">Release 說明跟著檔案改了嗎：Epoch RTS v0.5.0 升級步驟的單行修正</h1>
+      <p class="article-lede">
+        本機的 v0.5.0 發布說明在 12-02 就改好了，GitHub 上的 Release 本文卻還寫著舊的升級步驟：
+        「先刪掉舊的 epoch_rts 資料夾」。試玩者讀的是 GitHub 那一份。
+        這次只動一行，重點是怎麼確定只動了這一行。
+      </p>
+
+      <div class="article-body">
+        <h2>哪裡不一致</h2>
+        <p>
+          12-02 的升級安裝驗證證明了一件事：直接雙擊新版就能覆蓋舊版，不需要先刪資料夾。
+          我當天把本機的 <code>release-notes-v0.5.0.md</code> 改成「直接雙擊新版即可覆蓋，不必先刪舊資料夾」，
+          但 GitHub 上已發布的 v0.5.0 Release 本文沒有同步，第 22 行仍是舊說法。
+          改了檔案不等於改了對外頁面，這兩份是各自獨立的東西。
+        </p>
+
+        <h2>為什麼不直接拿本機檔覆蓋</h2>
+        <p>
+          本機檔比 Release 本文多了一段 Purpose 註解，是給自己看的。
+          用 <code>gh release edit --notes-file</code> 直接上傳，註解會一起進到公開頁面。
+          所以做法是反過來：先用 <code>gh release view --json body</code> 把 GitHub 現有本文抓下來，
+          對它做單行替換，並用斷言要求舊字串只命中一次，再把結果上傳。
+          命中 0 次代表頁面已被改過，命中多次代表我的比對太鬆，兩種都該停下來。
+        </p>
+
+        <h2>改完要確認什麼</h2>
+        <p>
+          附件沒動，Latest 標記仍在 v0.5.1。這裡有個小坑：<code>gh release view --json</code> 沒有 <code>isLatest</code> 欄位，
+          要看哪一版是 Latest 得用 <code>gh release list</code>。
+          這是對外內容的修改，所以先取得本人同意才執行；
+          專案的 <code>STATUS.md</code> R2 列也補記了這次修改，commit <code>bd3d661</code> 已推上遠端。
+        </p>
+
+        <h2>開工盤點順便得到的數字</h2>
+        <p>
+          同一次開工盤點是只讀的：master 與遠端一致，最新 Release 是 v0.5.1，GitHub Issues 0 則，
+          M7.6 試玩回饋 0 人，遊戲沒有在跑。沒有回饋也是一種資料，代表目前沒有人被舊說明誤導到回報，
+          但這不代表沒人照著做而先刪了資料夾。
+
+        </p>
+
+        <div class="takeaway">
+          <p><strong>改檔案不等於改頁面</strong>：本機文件與已發布的 Release 本文各自獨立，改完要兩邊都核對。</p>
+          <p><strong>從線上版本出發做替換</strong>：先抓遠端現況再改，避免把本機才有的註解帶進公開頁面。</p>
+          <p><strong>替換要斷言命中次數</strong>：只命中一次才繼續，0 次或多次都代表前提錯了。</p>
+          <p><strong>確認工具的欄位</strong>：<code>gh release view --json</code> 沒有 <code>isLatest</code>，Latest 要看 <code>gh release list</code>。</p>
+          <p><strong>對外修改先取得同意</strong>：發布頁是公開內容，改之前由本人點頭。</p>
+        </div>
+
+        <div class="article-foot">
+          來源：個人開發日誌 2026-12-04 · Epoch RTS · v0.5.0 Release 說明 · 修改 1 行、附件 0 個變動、Issues 0 則
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Bobo Labs</span>
+      <span>Built by hand. No frameworks.</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="article.js" defer></script>
+</body>
+</html>
