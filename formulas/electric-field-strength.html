@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>電場強度公式怎麼算？E=F/q 拆解（1 μC 電荷相距 10 cm 實例） · Bobo Labs</title>
+  <meta name="description" content="電場強度公式 E = F/q 怎麼算？用 2 μC 試探電荷受力 0.006 N 算出 3,000 N/C，再接上點電荷 E = kQ/r²（1 μC、10 cm 得 898,755 N/C），說明方向、疊加與平行板電場。" />
+  <meta property="og:title" content="電場強度公式怎麼算？E=F/q 拆解（1 μC 電荷相距 10 cm 實例）" />
+  <meta property="og:description" content="用 2 μC 受力 0.006 N 與 1 μC、10 cm 的實例，一次看懂電場強度怎麼算。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://labs.moneyai168.com/formulas/electric-field-strength.html" />
+  <link rel="canonical" href="https://labs.moneyai168.com/formulas/electric-field-strength.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../writing/article.css" />
+  <link rel="stylesheet" href="formula.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "電場強度公式怎麼算？E=F/q 拆解（1 μC 電荷相距 10 cm 實例）",
+    "description": "電場強度公式的變數定義、實例計算、常見錯誤與互動試算。",
+    "url": "https://labs.moneyai168.com/formulas/electric-field-strength.html",
+    "datePublished": "2026-12-06",
+    "inLanguage": "zh-Hant",
+    "isPartOf": { "@type": "WebSite", "name": "Bobo Labs", "url": "https://labs.moneyai168.com/" },
+    "about": { "@type": "Thing", "name": "Electric field strength" }
+  }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://labs.moneyai168.com/" },
+    { "@type": "ListItem", "position": 2, "name": "公式庫", "item": "https://labs.moneyai168.com/formulas/" },
+    { "@type": "ListItem", "position": 3, "name": "電場強度", "item": "https://labs.moneyai168.com/formulas/electric-field-strength.html" }
+  ] }
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+  <script type="application/json" id="formula-check">
+  {
+    "expr": "F / q",
+    "cases": [
+      {"input": {"F": 0.006, "q": 2e-6}, "expect": 3000, "tol": 1, "text": "3,000"},
+      {"input": {"F": 0.0045, "q": 3e-9}, "expect": 1500000, "tol": 1, "text": "1,500,000"},
+      {"input": {"Q": 1e-6, "r": 0.1}, "expr": "8.9875518e9 * Q / r**2", "expect": 898755.18, "tol": 1, "text": "898,755"},
+      {"input": {"Q": 1e-6, "r": 0.2}, "expr": "8.9875518e9 * Q / r**2", "expect": 224688.795, "tol": 1, "text": "224,689"},
+      {"input": {"Q": 1e-6, "r": 0.3}, "expr": "8.9875518e9 * Q / r**2", "expect": 99861.68686, "tol": 1, "text": "99,862"},
+      {"input": {"Q": 5e-9, "r": 0.3}, "expr": "8.9875518e9 * Q / r**2", "expect": 499.3084, "tol": 1, "text": "499"},
+      {"input": {"E": 3000, "q": 1e-6}, "expr": "E * q", "expect": 0.003, "tol": 0.0001, "text": "0.003"},
+      {"input": {"E": 3000, "e": 1.602176634e-19, "me": 9.1093837e-31}, "expr": "E * e / me", "expect": 5.27646e14, "scale": 1e-14, "tol": 1e12, "text": "5.28"},
+      {"input": {"V": 1000, "d": 0.02}, "expr": "V / d", "expect": 50000, "tol": 1, "text": "50,000"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">∑</span>
+        <span class="brand-name">Bobo&nbsp;Labs</span>
+      </a>
+      <nav aria-label="主導覽">
+        <ul class="nav-list">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#writing">Writing</a></li>
+          <li><a href="/formulas/">Formulas</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/formulas/">← 回 Formula Library</a>
+      <p class="article-eyebrow">
+        Formula · 物理 · #80
+        <span class="formula-tier formula-tier--pro">Pro</span>
+      </p>
+      <h1 class="article-title">電場強度公式怎麼算？E = F/q 與 1 μC 電荷相距 10 cm 的實例</h1>
+      <p class="article-meta">
+        <span class="article-meta-author">Amy</span>
+        <span class="article-meta-sep">·</span>
+        <span>2026-12-06</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time" data-reading-time>—</span>
+      </p>
+      <p class="article-lede">
+        <a href="/formulas/coulombs-law.html">庫倫力</a>回答的是「兩個電荷之間有多大的力」，電場強度換了一個問法：
+        <strong>空間裡某一點，如果放一個單位電荷，會受多大的力？</strong>
+        把「施力的電荷」和「受力的電荷」拆開，場就成了空間本身的屬性。同一個位置的電場只算一次，
+        之後放進任何電荷，只要乘上它的電量，就得到受力。
+      </p>
+
+      <div class="article-body">
+        <div class="formula-box">
+          <div class="formula-box-eq">E = F / q</div>
+          <div class="formula-box-note">電場強度 = 試探電荷受到的電力 ÷ 試探電荷的電量；單位 N/C（等同 V/m）</div>
+        </div>
+
+        <table class="formula-vars">
+          <thead><tr><th>變數</th><th>意義</th><th>單位</th><th>典型值</th></tr></thead>
+          <tbody>
+            <tr><td>E</td><td>該點的電場強度（向量，方向與正電荷受力方向相同）</td><td>N/C（= V/m）</td><td>靜電實驗約 10³ ~ 10⁶ N/C</td></tr>
+            <tr><td>F</td><td>放在該點的試探電荷所受的電力</td><td>牛頓 N</td><td>約 10⁻⁶ ~ 10⁻¹ N</td></tr>
+            <tr><td>q</td><td>試探電荷的電量（要夠小，不能干擾原本的電場）</td><td>庫倫 C</td><td>約 10⁻⁹ ~ 10⁻⁶ C</td></tr>
+          </tbody>
+        </table>
+
+        <h2>電場強度的定義：為什麼要除以 q？</h2>
+        <p>
+          在某一點放一個電量 q 的試探電荷，量到受力 F。電量加倍，受力也加倍，所以 F/q 這個比值和試探電荷無關，
+          只由「產生電場的來源」與「這一點的位置」決定。這個比值就是電場強度 E。
+        </p>
+        <p>
+          定義反過來用也成立：已知某點的 E，放入任何電量 q 的電荷，受力就是 F = q · E。
+          這讓「場」和「受力」可以分開計算，先求場、再求力，在電荷很多的系統裡特別省事。
+          要注意的是，試探電荷本身也帶電，會推動周圍的電荷重新分布，所以定義上要求 q 夠小、不干擾原本的場。
+        </p>
+
+        <h2>用真實數字算一遍：2 μC 的電荷受力 0.006 N</h2>
+        <p>
+          在實驗桌上某一點放入 q = 2 μC = 2 × 10⁻⁶ C 的小球，量到它受到 0.006 N 的電力。代入定義：
+        </p>
+        <p>
+          E = F / q = 0.006 / (2 × 10⁻⁶) = <strong>3,000 N/C</strong>
+        </p>
+        <p>
+          這個場強的意思是：這一點每 1 C 的電荷會受到 3,000 N 的力。換一顆 1 μC 的小球放在同一點，受力是
+          F = q · E = 3,000 × 10⁻⁶ = <strong>0.003 N</strong>，剛好是原本 0.006 N 的一半，因為電量只有一半。
+        </p>
+        <p>
+          再看較小的電量。q = 3 nC = 3 × 10⁻⁹ C，受力 0.0045 N：
+          E = 0.0045 / (3 × 10⁻⁹) = <strong>1,500,000 N/C</strong>。奈庫倫級的電荷要有這麼大的場，才會感受到毫牛頓級的力。
+        </p>
+
+        <h2>點電荷的電場：E = kQ/r²</h2>
+        <p>
+          如果電場是由單一點電荷 Q 產生的，把<a href="/formulas/coulombs-law.html">庫倫力</a> F = kQq/r² 代進 E = F/q，q 會約掉：
+        </p>
+        <p>
+          E = k · Q / r²，其中 k ≈ 8.9875518 × 10⁹ N·m²/C²。
+        </p>
+        <p>
+          取 Q = 1 μC = 1 × 10⁻⁶ C，距離 r = 10 cm = 0.1 m：
+          E = 8.9875518 × 10⁹ × 10⁻⁶ / (0.1)² ≈ <strong>898,755 N/C</strong>。
+          這個場強已經接近「手感」的上限，乾燥空氣約在 3 × 10⁶ N/C 附近就會被擊穿放電（產生火花），所以 1 μC 的小點電荷在 10 cm 處離放電還有三倍多的餘裕。
+        </p>
+
+        <h3>距離怎麼影響場強？</h3>
+        <p>
+          保持 Q = 1 μC 不變，把距離拉遠：
+        </p>
+        <ul>
+          <li>r = 0.1 m：E ≈ 898,755 N/C</li>
+          <li>r = 0.2 m：E ≈ <strong>224,689 N/C</strong>，剛好是 r = 0.1 m 的 1/4</li>
+          <li>r = 0.3 m：E ≈ <strong>99,862 N/C</strong>，是 r = 0.1 m 的 1/9</li>
+        </ul>
+        <p>
+          和<a href="/formulas/universal-gravitation.html">萬有引力</a>的重力場一樣，點源的場以距離平方反比衰減，
+          原因是同樣的「場線」要通過越來越大的球面（面積以 r² 增長），單位面積的場線就變稀。
+        </p>
+        <p>
+          再看小電量：Q = 5 nC = 5 × 10⁻⁹ C，r = 30 cm = 0.3 m，
+          E = 8.9875518 × 10⁹ × 5 × 10⁻⁹ / (0.3)² ≈ <strong>499 N/C</strong>。
+          這個量級和晴天大氣電場（約 100 N/C 向下）同一個等級，只要距離放遠，場強就會快速降到日常感受不到的程度。
+        </p>
+
+        <h2>方向與疊加：場是向量</h2>
+        <p>
+          電場強度是向量。規則只有兩條：
+        </p>
+        <ul>
+          <li><strong>方向</strong>：定義為正試探電荷受力的方向。正點電荷的場向外輻射，負點電荷的場向內指。若放入的是負電荷，受力方向和 E 相反。</li>
+          <li><strong>疊加</strong>：多個電荷同時存在時，某點的總場是各個電荷單獨產生的場<strong>向量相加</strong>，不是把大小直接相加。</li>
+        </ul>
+        <p>
+          例如兩個等量同號電荷，在它們連線的中點，兩個場大小相等、方向相反，向量和為 0，那一點的場強是零，
+          儘管該點離兩個電荷都不遠。這是初學最常漏算方向的地方。
+        </p>
+
+        <h2>平行板之間的均勻電場：E = V/d</h2>
+        <p>
+          兩片平行金屬板接上電壓 V、相距 d，板間（忽略邊緣）的電場近似均勻，大小為 E = V / d，單位 V/m 與 N/C 等價。
+          取 V = 1,000 V、d = 2 cm = 0.02 m：
+          E = 1,000 / 0.02 = <strong>50,000 N/C</strong>。
+        </p>
+        <p>
+          在這個均勻場裡放一個電子（電量 1.602176634 × 10⁻¹⁹ C，質量 9.1093837 × 10⁻³¹ kg），
+          受力 F = eE，由<a href="/formulas/newtons-second-law.html">牛頓第二定律</a>得加速度 a = eE/m。
+          用上面桌上實驗的 E = 3,000 N/C 代入：
+          a = 1.602176634 × 10⁻¹⁹ × 3,000 / 9.1093837 × 10⁻³¹ ≈ <strong>5.28 × 10¹⁴ m/s²</strong>。
+          電子很輕，即使 3,000 N/C 這種小場，加速度也是重力加速度的幾十兆倍，所以電子在電場中的運動，重力幾乎可以忽略。
+        </p>
+
+        <div class="formula-callout">
+          <div class="formula-callout-title">⚠️ 常見錯誤</div>
+          <p style="margin: 0;">
+            <strong>(1) μC、nC 當成 C</strong>：2 μC 要填 0.000002（2e-6），直接填 2 會讓 E 縮小 10⁶ 倍。<br>
+            <strong>(2) 把場強當成力</strong>：E 的單位是 N/C，是「每庫倫的力」；要得到受力還要乘上電量。<br>
+            <strong>(3) 忽略方向</strong>：負電荷在場中受力與 E 反向；多個電荷的場要做向量相加，不是把數字相加。<br>
+            <strong>(4) 把 E = kQ/r² 套在非點電荷</strong>：這條式子只對點電荷或均勻帶電的球（r 從球心量起）成立；平行板、導線用的是不同的公式。<br>
+            <strong>(5) 試探電荷太大</strong>：E = F/q 預設 q 小到不干擾場。實驗上若 q 很大，要先確認原場沒被改變。
+          </p>
+        </div>
+
+        <h2>動手算算看</h2>
+        <p>
+          下面嵌入 ∑ Calc Pro 提供的電場強度互動計算。欄位是受力（N）與電荷量（C）。
+          試試填受力 = 0.006、電荷量 = 0.000002，按「計算」，得到的就是本文的 3,000 N/C。
+          微庫倫、奈庫倫要自行換成庫倫（乘上 10⁻⁶ 或 10⁻⁹）再填入。
+        </p>
+      </div>
+
+      <div class="formula-interactive">
+        <div class="formula-interactive-head">
+          <span class="formula-interactive-title">∑ Calc · 電場強度 #80</span>
+          <a class="formula-interactive-link" href="https://boboidvtw.github.io/?formula=80&utm_source=bobolabs&utm_medium=formula_article&utm_campaign=formula_lib" target="_blank" rel="noopener">在 ∑ Calc 開啟 ↗</a>
+        </div>
+        <iframe src="https://boboidvtw.github.io/?embed=1&formula=80" title="電場強度互動計算機" loading="lazy"></iframe>
+      </div>
+
+      <div class="formula-related">
+        <div class="formula-related-title">延伸閱讀</div>
+        <ul>
+          <li><a href="/formulas/coulombs-law.html">庫倫力 — 電場強度背後的兩電荷作用力</a></li>
+          <li><a href="/formulas/newtons-second-law.html">牛頓第二定律 F=ma — 把電力換成加速度</a></li>
+          <li><a href="/formulas/universal-gravitation.html">萬有引力 — 形式相同的平方反比場</a></li>
+          <li><a href="/formulas/electrical-power.html">電功率 — 電路裡的能量去向</a></li>
+          <li><a href="/formulas/">回 Formula Library 索引</a></li>
+        </ul>
+      </div>
+
+      <p class="article-foot">
+        定義與常數：電場強度 E = F/q 為教科書定義（SI 單位 N/C，等同 V/m）；庫倫常數 k = 8.9875518 × 10⁹ N·m²/C²（∑ Calc 內建值）；
+        基本電荷 e = 1.602176634 × 10⁻¹⁹ C 為 2019 年 SI 重新定義的精確值；電子質量 9.1093837 × 10⁻³¹ kg。
+        乾燥空氣擊穿場強約 3 × 10⁶ V/m 為常見的教科書數量級。本文只做物理公式的數學說明。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Bobo Labs · <a href="/">labs.moneyai168.com</a></p>
+    </div>
+  </footer>
+
+  <script src="../writing/article.js" defer></script>
+</body>
+</html>
