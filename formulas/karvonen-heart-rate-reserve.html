@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>儲備心率怎麼算？Karvonen 心率儲備公式（35歲靜止心率58實例） · Bobo Labs</title>
+  <meta name="description" content="儲備心率目標怎麼算？Karvonen 公式 THR = 靜止心率 + (最大心率 − 靜止心率) × 強度。本文以 35 歲、靜止心率 58 逐步算出 50% 到 90% 的目標心率，並比較靜止心率高低與 %HRmax 法的落差。" />
+  <meta property="og:title" content="儲備心率怎麼算？Karvonen 心率儲備公式" />
+  <meta property="og:description" content="Karvonen 儲備心率公式拆解，35 歲實例與靜止心率的影響。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://labs.moneyai168.com/formulas/karvonen-heart-rate-reserve.html" />
+  <link rel="canonical" href="https://labs.moneyai168.com/formulas/karvonen-heart-rate-reserve.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../writing/article.css" />
+  <link rel="stylesheet" href="formula.css" />
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "TechArticle", "headline": "儲備心率怎麼算？Karvonen 心率儲備公式", "url": "https://labs.moneyai168.com/formulas/karvonen-heart-rate-reserve.html", "datePublished": "2026-12-07", "inLanguage": "zh-Hant", "isPartOf": { "@type": "WebSite", "name": "Bobo Labs", "url": "https://labs.moneyai168.com/" } }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://labs.moneyai168.com/" },
+    { "@type": "ListItem", "position": 2, "name": "公式庫", "item": "https://labs.moneyai168.com/formulas/" },
+    { "@type": "ListItem", "position": 3, "name": "儲備心率目標（Karvonen）", "item": "https://labs.moneyai168.com/formulas/karvonen-heart-rate-reserve.html" }
+  ] }
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+  <script type="application/json" id="formula-check">
+  {
+    "expr": "r + ((220 - a) - r) * i",
+    "cases": [
+    {"expr": "220 - a", "input": {"a": 35}, "expect": 185, "tol": 0.001, "text": "185"},
+    {"expr": "(220 - a) - r", "input": {"a": 35, "r": 58}, "expect": 127, "tol": 0.001, "text": "127"},
+    {"expr": "r + ((220 - a) - r) * i", "input": {"a": 35, "r": 58, "i": 0.5}, "expect": 121.5, "tol": 0.001, "text": "121.5"},
+    {"expr": "r + ((220 - a) - r) * i", "input": {"a": 35, "r": 58, "i": 0.6}, "expect": 134.2, "tol": 0.001, "text": "134.2"},
+    {"expr": "r + ((220 - a) - r) * i", "input": {"a": 35, "r": 58, "i": 0.7}, "expect": 146.9, "tol": 0.001, "text": "146.9"},
+    {"expr": "r + ((220 - a) - r) * i", "input": {"a": 35, "r": 58, "i": 0.8}, "expect": 159.6, "tol": 0.001, "text": "159.6"},
+    {"expr": "r + ((220 - a) - r) * i", "input": {"a": 35, "r": 58, "i": 0.9}, "expect": 172.3, "tol": 0.001, "text": "172.3"},
+    {"expr": "(220 - a) * i", "input": {"a": 35, "i": 0.7}, "expect": 129.5, "tol": 0.001, "text": "129.5"},
+    {"expr": "r + ((220 - a) - r) * i - (220 - a) * i", "input": {"a": 35, "r": 58, "i": 0.7}, "expect": 17.4, "tol": 0.001, "text": "17.4"},
+    {"expr": "220 - a", "input": {"a": 55}, "expect": 165, "tol": 0.001, "text": "165"},
+    {"expr": "(220 - a) - r", "input": {"a": 55, "r": 72}, "expect": 93, "tol": 0.001, "text": "93"},
+    {"expr": "r + ((220 - a) - r) * i", "input": {"a": 55, "r": 72, "i": 0.7}, "expect": 137.1, "tol": 0.001, "text": "137.1"},
+    {"expr": "r + ((220 - a) - r) * i", "input": {"a": 35, "r": 50, "i": 0.7}, "expect": 144.5, "tol": 0.001, "text": "144.5"},
+    {"expr": "r + ((220 - a) - r) * i", "input": {"a": 35, "r": 70, "i": 0.7}, "expect": 150.5, "tol": 0.001, "text": "150.5"},
+    {"expr": "(70 + ((220 - a) - 70) * i) - (50 + ((220 - a) - 50) * i)", "input": {"a": 35, "i": 0.7}, "expect": 6, "tol": 0.001, "text": "6"},
+    {"expr": "r + ((220 - a) - r) * i", "input": {"a": 35, "r": 52, "i": 0.7}, "expect": 145.1, "tol": 0.001, "text": "145.1"},
+    {"expr": "(58 + ((220 - a) - 58) * i) - (52 + ((220 - a) - 52) * i)", "input": {"a": 35, "i": 0.7}, "expect": 1.8, "tol": 0.001, "text": "1.8"}
+    ]
+  }
+  </script>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark">∑</span><span class="brand-name">Bobo&nbsp;Labs</span></a><nav aria-label="主導覽"><ul class="nav-list"><li><a href="/#work">Work</a></li><li><a href="/#writing">Writing</a></li><li><a href="/formulas/">Formulas</a></li><li><a href="/#contact">Contact</a></li></ul></nav></div></header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/formulas/">← 回 Formula Library</a>
+      <p class="article-eyebrow">Formula · 健康 · #121 <span class="formula-tier formula-tier--pro">Pro</span></p>
+      <h1 class="article-title">儲備心率怎麼算？Karvonen 心率儲備公式（35歲實例）</h1>
+      <p class="article-meta">
+        <span class="article-meta-author">Amy</span>
+        <span class="article-meta-sep">·</span>
+        <span>2026-12-07</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time" data-reading-time>—</span>
+      </p>
+      <p class="article-lede">
+        同樣是 35 歲、要練 70% 強度，用「最大心率乘強度」得到 129.5 下／分，用 Karvonen 心率儲備法卻是 146.9，
+        中間差了 17.4 下。差距來自一個容易被忽略的事實：運動時心跳不會從 0 起算，
+        真正能被強度調度的，是靜止心率到最大心率之間那一段。本文用 35 歲、靜止心率 58 的實例，把這條公式逐步算開。</p>
+
+      <div class="article-body">
+        <div class="formula-box">
+          <div class="formula-box-eq">THR = HR<sub>rest</sub> + (HR<sub>max</sub> − HR<sub>rest</sub>) × i</div>
+          <div class="formula-box-note">HR<sub>rest</sub> 靜止心率 · HR<sub>max</sub> 最大心率（本文取 220 − 年齡）· i 強度（小數）· THR 目標心率（下／分）</div>
+        </div>
+
+        <table class="formula-vars">
+          <thead><tr><th>變數</th><th>意義</th><th>單位</th><th>典型值</th></tr></thead>
+          <tbody>
+            <tr><td>HR<sub>rest</sub></td><td>靜止心率，清晨起床前躺著量的每分鐘心跳</td><td>下／分</td><td>50–80</td></tr>
+            <tr><td>HR<sub>max</sub></td><td>預估最大心率，本文以 220 − 年齡 計</td><td>下／分</td><td>150–200</td></tr>
+            <tr><td>HR<sub>max</sub> − HR<sub>rest</sub></td><td>心率儲備（HRR），可被強度調度的範圍</td><td>下／分</td><td>90–140</td></tr>
+            <tr><td>i</td><td>目標強度，以小數表示（70% 寫 0.7）</td><td>無單位</td><td>0.5–0.9</td></tr>
+            <tr><td>THR</td><td>該強度對應的目標心率</td><td>下／分</td><td>計算結果</td></tr>
+          </tbody>
+        </table>
+
+        <h2>35 歲、靜止心率 58：心率儲備是多少？</h2>
+        <p>
+          先算最大心率：220 − 35 = <strong>185</strong> 下／分。再減去靜止心率 58，
+          心率儲備 = 185 − 58 = <strong>127</strong> 下／分。這 127 下就是從躺著不動到全力衝刺之間，心跳可以爬升的總幅度。
+          Karvonen 在 1957 年的縱向訓練研究裡提出，強度應該按這段幅度的比例來取，而不是按最大心率的比例。
+        </p>
+
+        <h2>50% 到 90% 的目標心率：逐格算一遍</h2>
+        <p>
+          每一格的算法都一樣：心率儲備 127 乘上強度，再加回靜止心率 58。以 70% 為例：
+          127 × 0.7 = 88.9，58 + 88.9 = <strong>146.9</strong> 下／分。其餘強度如下：
+        </p>
+        <table class="formula-vars">
+          <thead><tr><th>強度 i</th><th>THR（下／分）</th><th>算式</th></tr></thead>
+          <tbody>
+            <tr><td>50%</td><td>121.5</td><td>58 + 127 × 0.5</td></tr>
+            <tr><td>60%</td><td>134.2</td><td>58 + 127 × 0.6</td></tr>
+            <tr><td>70%</td><td>146.9</td><td>58 + 127 × 0.7</td></tr>
+            <tr><td>80%</td><td>159.6</td><td>58 + 127 × 0.8</td></tr>
+            <tr><td>90%</td><td>172.3</td><td>58 + 127 × 0.9</td></tr>
+          </tbody>
+        </table>
+        <p>
+          強度每增加 10 個百分點，目標心率上升 12.7 下，也就是心率儲備的十分之一。
+          表中小數是公式的原始輸出；穿戴裝置顯示整數，四捨五入即可，因為最大心率本身就只是估計值。
+        </p>
+
+        <h2>和「最大心率 × 強度」差多少？同樣 70%，差 17.4 下</h2>
+        <p>
+          若直接把最大心率 185 乘 0.7，得到 <strong>129.5</strong> 下／分。與 Karvonen 的 146.9 相比，
+          差距 = 146.9 − 129.5 = <strong>17.4</strong> 下。靜止心率越高、強度越低，兩種算法的落差越大，
+          因為 Karvonen 把靜止心率那一段整段保留下來。兩種算法的百分比不能互換：
+          教練或課表說「70%」時，要先問清楚它是 %HRmax 還是 %HRR，否則一堂課的強度會整格偏移。
+        </p>
+
+        <h2>靜止心率不同，結果差多少？</h2>
+        <p>
+          同樣 35 歲、70% 強度，靜止心率 50 的人 THR 是 <strong>144.5</strong>，靜止心率 70 的人是 <strong>150.5</strong>，
+          兩人相差 <strong>6</strong> 下。靜止心率高的人心率儲備較小，但加回去的基線較高，整體目標心率反而略高。
+          這也說明為何不能拿別人的目標心率直接套用：兩個同齡人的訓練區間，會因為靜止心率不同而錯開。
+        </p>
+        <p>
+          換一個年齡看看。55 歲、靜止心率 72：HR<sub>max</sub> = 220 − 55 = <strong>165</strong>，
+          心率儲備 = 165 − 72 = <strong>93</strong>，70% 強度的 THR = 72 + 93 × 0.7 = <strong>137.1</strong> 下／分。
+          儲備比 35 歲的 127 少了 34 下，同樣的強度標籤對應的心跳範圍整體縮小。
+        </p>
+
+        <h2>訓練幾週後靜止心率下降，目標會動嗎？</h2>
+        <p>
+          耐力訓練常讓靜止心率下降。假設 35 歲的人靜止心率從 58 降到 52，70% 強度的 THR 變成
+          52 + 133 × 0.7 = <strong>145.1</strong>，比原本的 146.9 低 <strong>1.8</strong> 下。
+          變動不大，但方向值得注意：身體變好、靜止心率變低，同一個強度標籤對應的絕對心率會略往下移。
+          每隔一段時間重新量一次靜止心率，比沿用舊的數字合理。
+        </p>
+
+        <div class="formula-callout">
+          <div class="formula-callout-title">⚠️ 常見錯誤</div>
+          <p style="margin: 0;">
+            <strong>量靜止心率的時機不對</strong>。咖啡、剛爬完樓梯、睡眠不足都會把數字推高，
+            靜止心率每多算 10，目標心率就會被整段平移。建議清晨起床前躺著量一分鐘，連續幾天取平均。
+            <strong>另一個錯誤是強度單位混用</strong>：公式裡的 i 是小數 0.7；
+            但 ∑ Calc 的強度欄提示「強度 %（如 70）」，在那裡填 70，在試算表裡要寫 0.7。
+          </p>
+        </div>
+
+        <h2>什麼時候適用、什麼時候不適用？</h2>
+        <p>
+          Karvonen 法適合已經知道自己靜止心率、想依強度規劃區間的人，常見於耐力課表與心率區間訓練。
+          它的輸入仍依賴最大心率估計值，而估計值本身有個體差：Robergs 與 Landwehr（2002）指出，
+          預測公式與個體實測值的標準差約 10 到 12 下／分。因此公式給的是起點，不是處方。
+          服用 β 阻斷劑、有心血管疾病或其他影響心律的情況，請依醫師指示，不要自行套公式。
+          若想看以 220 − 年齡 為基礎的區間、以及 %HRmax 法的完整對照，可參考
+          <a href="/formulas/target-heart-rate.html">目標心率</a> 一文；
+          想換用 Tanaka 修正的最大心率，可參考 <a href="/formulas/max-heart-rate-tanaka.html">最大心率（Tanaka）</a>。
+        </p>
+
+        <h2>動手算算看</h2>
+        <p>
+          下面是 ∑ Calc Pro 提供的儲備心率目標互動計算。依序填入「年齡」「安靜心率 (bpm)」「強度 %（如 70）」，按「計算」，
+          得到該強度的目標心率，最大心率取 220 − 年齡。例如填年齡 35、安靜心率 58、強度 70，得 146.9。
+        </p>
+      </div>
+
+      <div class="formula-interactive">
+        <div class="formula-interactive-head">
+          <span class="formula-interactive-title">∑ Calc · 儲備心率目標(Karvonen) #121</span>
+          <a class="formula-interactive-link" href="https://boboidvtw.github.io/?formula=121&utm_source=bobolabs&utm_medium=formula_article&utm_campaign=formula_lib" target="_blank" rel="noopener">在 ∑ Calc 開啟 ↗</a>
+        </div>
+        <iframe src="https://boboidvtw.github.io/?embed=1&formula=121" title="儲備心率目標（Karvonen）互動計算機" loading="lazy"></iframe>
+      </div>
+
+      <div class="formula-related">
+        <div class="formula-related-title">延伸閱讀</div>
+        <ul>
+          <li><a href="/formulas/target-heart-rate.html">目標心率 — 運動心率區間公式拆解</a></li>
+          <li><a href="/formulas/max-heart-rate-tanaka.html">最大心率（Tanaka）— 208 − 0.7 × 年齡</a></li>
+          <li><a href="/formulas/bmr.html">BMR 基礎代謝率 — 不動也要燒的熱量</a></li>
+          <li><a href="/formulas/tdee.html">TDEE 每日總消耗 — BMR 乘活動係數</a></li>
+        </ul>
+      </div>
+
+      <div class="article-foot">
+        <h2>來源與定義出處</h2>
+        <ul>
+          <li>Karvonen MJ, Kentala E, Mustala O. "The effects of training on heart rate: a longitudinal study." <em>Annales Medicinae Experimentalis et Biologiae Fenniae</em>, 1957; 35(3): 307–315.</li>
+          <li>Fox SM, Naughton JP, Haskell WL. "Physical activity and the prevention of coronary heart disease." <em>Annals of Clinical Research</em>, 1971; 3(6): 404–432.</li>
+          <li>Robergs RA, Landwehr R. "The surprising history of the HRmax = 220−age equation." <em>Journal of Exercise Physiology Online</em>, 2002; 5(2): 1–10.</li>
+        </ul>
+        <p>本文為公式說明，不構成醫療建議。有心血管疾病、服用心率藥物或懷孕者，運動強度請依醫師指示。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 Bobo Labs · <a href="/">labs.moneyai168.com</a></p></div></footer>
+
+  <script src="../writing/article.js" defer></script>
+</body>
+</html>
