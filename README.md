@@ -19,6 +19,11 @@ CNAME               Custom domain (labs.moneyai168.com)
 ```
 
 ## Changelog / 變更紀錄
+- **2026-12-08**（今日）— 由 /bobo-autopublish 全自主發布 1 篇文章：
+  `formulas/karvonen-heart-rate-reserve.html`（#121 · 健康 · Pro，Karvonen 心率儲備公式，35 歲實例）。
+  Formula 卡片由 placeholder 轉為連結（Tier 一致，分類計數不動）。
+  通過 QA gate（紅線/結構/佔位/不覆蓋/LLM自評/數值驗算）自動上線。
+  Auto-published 1 draft from _pending/ via /bobo-autopublish on 2026-12-08.
 - **2026-12-07**（今日）— 由 /bobo-autopublish 全自主發布 1 篇文章：
   `formulas/electric-field-strength.html`（#80 · 物理 · Pro，E=F/q 定義與點電荷、平行板實例）。
   Formula 卡片由 placeholder 轉為連結（Tier 一致，分類計數不動）。
