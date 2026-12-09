@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>彈簧振動週期怎麼算？T = 2π√(m/k) 公式拆解（0.5 kg、200 N/m 實例）· Bobo Labs</title>
+  <meta name="description" content="彈簧振動週期怎麼算？T = 2π√(m/k)。本文用 0.5 kg 彈簧振子、汽車懸吊、串並聯彈簧三組實例，示範質量與彈性係數怎麼代，以及為什麼週期和振幅、重力都無關。" />
+  <meta property="og:title" content="彈簧振動週期怎麼算？T = 2π√(m/k) 公式拆解" />
+  <meta property="og:description" content="0.5 kg 掛在 200 N/m 的彈簧上，每 0.314 秒來回一次。用實例講清簡諧週期 T = 2π√(m/k)，以及質量變 4 倍、週期只變 2 倍的原因。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://labs.moneyai168.com/formulas/spring-period.html" />
+  <link rel="canonical" href="https://labs.moneyai168.com/formulas/spring-period.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../writing/article.css" />
+  <link rel="stylesheet" href="formula.css" />
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "TechArticle", "headline": "彈簧振動週期怎麼算？T = 2π√(m/k) 公式拆解", "url": "https://labs.moneyai168.com/formulas/spring-period.html", "datePublished": "2026-12-08", "inLanguage": "zh-Hant", "isPartOf": { "@type": "WebSite", "name": "Bobo Labs", "url": "https://labs.moneyai168.com/" } }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://labs.moneyai168.com/" },
+    { "@type": "ListItem", "position": 2, "name": "公式庫", "item": "https://labs.moneyai168.com/formulas/" },
+    { "@type": "ListItem", "position": 3, "name": "簡諧週期(彈簧)", "item": "https://labs.moneyai168.com/formulas/spring-period.html" }
+  ] }
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+  <script type="application/json" id="formula-check">
+  {
+    "expr": "2 * pi * sqrt(m / k)",
+    "cases": [
+{"input":{"m":0.5,"k":200},"expect":0.3141592654,"tol":0.0005,"text":"0.314"},
+{"expr":"1 / (2 * pi * sqrt(m / k))","input":{"m":0.5,"k":200},"expect":3.1830988618,"tol":0.005,"text":"3.18"},
+{"expr":"sqrt(k / m)","input":{"m":0.5,"k":200},"expect":20,"tol":0.0001,"text":"20"},
+{"input":{"m":2,"k":200},"expect":0.6283185307,"tol":0.0005,"text":"0.628"},
+{"input":{"m":0.5,"k":50},"expect":0.6283185307,"tol":0.0005,"text":"0.628"},
+{"input":{"m":0.5,"k":800},"expect":0.1570796327,"tol":0.0005,"text":"0.157"},
+{"input":{"m":0.5,"k":400},"expect":0.2221441469,"tol":0.0005,"text":"0.222"},
+{"input":{"m":0.5,"k":100},"expect":0.4442882938,"tol":0.0005,"text":"0.444"},
+{"input":{"m":400,"k":25000},"expect":0.7947670613,"tol":0.0005,"text":"0.795"},
+{"expr":"1 / (2 * pi * sqrt(m / k))","input":{"m":400,"k":25000},"expect":1.2582303026,"tol":0.005,"text":"1.26"},
+{"input":{"m":500,"k":200},"expect":9.9345882658,"tol":0.005,"text":"9.93"},
+{"expr":"sqrt(a / b)","input":{"a":500,"b":0.5},"expect":31.6227766017,"tol":0.05,"text":"31.6"},
+{"expr":"A * sqrt(k / m)","input":{"A":0.05,"m":0.5,"k":200},"expect":1,"tol":0.0001,"text":"1.00"},
+{"expr":"A * sqrt(k / m)","input":{"A":0.1,"m":0.5,"k":200},"expect":2,"tol":0.0001,"text":"2.00"},
+{"expr":"m * g / k","input":{"m":0.5,"g":9.81,"k":200},"expect":0.024525,"tol":0.00005,"text":"24.5","scale":1000},
+{"expr":"2 * pi * sqrt(x / g)","input":{"x":0.024525,"g":9.81},"expect":0.3141592654,"tol":0.0005,"text":"0.314"},
+{"expr":"2 * pi * sqrt((m + s / 3) / k)","input":{"m":0.5,"s":0.1,"k":200},"expect":0.3244622941,"tol":0.0005,"text":"0.324"},
+{"expr":"4 * pi ** 2 * m / T ** 2","input":{"m":0.5,"T":0.5},"expect":78.9568352087,"tol":0.05,"text":"79.0"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark">∑</span><span class="brand-name">Bobo&nbsp;Labs</span></a><nav aria-label="主導覽"><ul class="nav-list"><li><a href="/#work">Work</a></li><li><a href="/#writing">Writing</a></li><li><a href="/formulas/">Formulas</a></li><li><a href="/#contact">Contact</a></li></ul></nav></div></header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/formulas/">← 回 Formula Library</a>
+      <p class="article-eyebrow">Formula · 物理 · #83 <span class="formula-tier formula-tier--pro">Pro</span></p>
+      <h1 class="article-title">彈簧振動週期怎麼算？T = 2π√(m/k) 公式拆解（0.5 kg、200 N/m 實例）</h1>
+      <p class="article-meta">
+        <span class="article-meta-author">Amy</span>
+        <span class="article-meta-sep">·</span>
+        <span>2026-12-08</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time" data-reading-time>—</span>
+      </p>
+      <p class="article-lede">
+        0.5 kg 的物體掛在彈性係數 200 N/m 的彈簧上，拉開後放手，每 0.314 秒來回一趟，一秒鐘約振動 3.18 次。
+        這個數字來自 T = 2π√(m/k)：週期只由質量和彈簧硬度決定。
+        很多人以為拉得越長振得越慢，其實振幅不影響週期。本文用四組實例把質量、彈性係數、單位逐項算一遍。
+      </p>
+
+      <div class="article-body">
+        <div class="formula-box">
+          <div class="formula-box-eq">T = 2π √(m / k)</div>
+          <div class="formula-box-note">T 為振動週期（秒 s）· m 為振動物體質量（kg）· k 為彈簧的彈性係數（N/m，越大越硬）</div>
+        </div>
+
+        <table class="formula-vars">
+          <thead><tr><th>符號</th><th>意義</th><th>單位</th><th>典型值</th></tr></thead>
+          <tbody>
+            <tr><td>T</td><td>完成一次完整來回所需的時間</td><td>s</td><td>桌上彈簧振子約 0.2–1 s</td></tr>
+            <tr><td>m</td><td>隨彈簧一起振動的質量</td><td>kg（不是 g）</td><td>實驗用砝碼 0.1–2 kg</td></tr>
+            <tr><td>k</td><td>彈性係數：每伸長 1 m 需要的力</td><td>N/m</td><td>實驗彈簧 20–500；汽車懸吊約 20,000</td></tr>
+            <tr><td>f</td><td>頻率，f = 1/T</td><td>Hz</td><td>0.5 kg、200 N/m 時約 3.18 Hz</td></tr>
+          </tbody>
+        </table>
+
+        <h2>T = 2π√(m/k) 從哪裡來？虎克定律加牛頓第二定律</h2>
+        <p>
+          彈簧的回復力依虎克定律是 F = −kx：位移 x 越大，往回拉的力越大。
+          依<a href="/formulas/newtons-second-law.html">牛頓第二定律 F = ma</a>，質量 m 的加速度是 a = −(k/m)x。
+          這個式子的解是正弦振動，角頻率 ω = √(k/m)。一個完整週期對應角度 2π，所以 T = 2π/ω = 2π√(m/k)。
+        </p>
+        <p>
+          以 m = 0.5 kg、k = 200 N/m 為例，ω = √(200 ÷ 0.5) = 20 rad/s，這就是每秒轉過的相位角。
+          拿 2π 除以 20 就是週期，下一節把它算完整。
+        </p>
+
+        <h2>用真實數字算一遍：0.5 kg 的彈簧振子週期是多少？</h2>
+        <p>
+          <strong>條件：</strong>質量 0.5 kg，彈簧 k = 200 N/m，放在無摩擦的水平面上。
+        </p>
+        <ol>
+          <li>m ÷ k = 0.5 ÷ 200 = 0.0025</li>
+          <li>開根號：√0.0025 = 0.05</li>
+          <li>T = 2π × 0.05 = <strong>0.314</strong> 秒</li>
+          <li>頻率 f = 1 ÷ T = <strong>3.18</strong> Hz</li>
+        </ol>
+        <p>
+          接著看 m 和 k 怎麼影響結果。把質量加到 2 kg（4 倍），T = 2π√(2 ÷ 200) = 0.628 秒，只變成 2 倍。
+          把 k 降到 50 N/m（1/4），T 也是 0.628 秒。
+          因為 m 和 k 都在根號裡，週期和 √m 成正比、和 √k 成反比；要讓週期減半，質量要減到 1/4，或彈簧要硬 4 倍。
+          k = 800 N/m（硬 4 倍）時，T = 0.157 秒，正好是原本的一半。
+        </p>
+
+        <h2>兩根彈簧組合起來，週期怎麼變？並聯與串聯</h2>
+        <p>
+          實務上常把彈簧並排或接成一串，先換算成等效的 k，再套同一個公式。
+        </p>
+        <ul>
+          <li><strong>並聯</strong>：兩根 200 N/m 並排共同拉住物體，k = 200 + 200 = 400 N/m。0.5 kg 的週期變成 <strong>0.222</strong> 秒，比單根短。</li>
+          <li><strong>串聯</strong>：兩根 200 N/m 首尾相接，等效 k = 1 ÷ (1/200 + 1/200) = 100 N/m。0.5 kg 的週期變成 <strong>0.444</strong> 秒，比單根長。</li>
+        </ul>
+        <p>
+          並聯是變硬、串聯是變軟，這個方向和電阻串並聯剛好相反，容易記反。
+          換算好 k 之後，直接代入 T = 2π√(m/k) 即可。
+        </p>
+
+        <h2>汽車懸吊的實例：400 kg 壓在 25,000 N/m 的彈簧上</h2>
+        <p>
+          轎車每個車輪大約分擔 400 kg 的車身質量，若懸吊彈簧的等效彈性係數是 25,000 N/m：
+        </p>
+        <ul>
+          <li>m ÷ k = 400 ÷ 25,000 = 0.016，√0.016 = 0.1265</li>
+          <li>T = 2π × 0.1265 = <strong>0.795</strong> 秒</li>
+          <li>頻率 f = 1 ÷ 0.795 = <strong>1.26</strong> Hz，約等於人快步走的步頻</li>
+        </ul>
+        <p>
+          車身自然振動頻率落在 1–1.5 Hz 附近，是舒適度設計的常見目標，數字僅為示範值。
+          真實的車輛還有避震器的阻尼，不會一直振動下去；本文的公式只描述理想的無阻尼振動。
+        </p>
+
+        <div class="formula-callout">
+          <div class="formula-callout-title">⚠️ 常見錯誤：質量代公克，或以為振幅會改變週期</div>
+          <p style="margin: 0;">
+            題目給的是 500 g，卻把 m = 500 直接代入，得到 T = 2π√(500 ÷ 200) = 9.93 秒，
+            正確答案是 0.314 秒。差了 √1000 ≈ 31.6 倍，因為 m 在根號裡，單位差 1,000 倍，週期差 √1000 倍。
+            公式要求 SI 單位：kg、N/m，算出來才是秒。
+            另一個誤解是振幅：把 0.5 kg 的物體拉 5 公分或拉 10 公分，週期都是 0.314 秒。
+            振幅加倍時，最大速度 v = Aω 跟著加倍：A = 0.05 m 時最大速度 1.00 m/s，A = 0.10 m 時 2.00 m/s，
+            物體走得更遠也跑得更快，剛好抵消，所以來回一趟的時間不變。
+          </p>
+        </div>
+
+        <h2>掛在天花板和放在桌面，週期一樣嗎？重力為什麼不用代</h2>
+        <p>
+          把彈簧垂直懸掛後，重力 mg 會讓彈簧先伸長到新的平衡位置，之後的振動都繞著這個位置進行。
+          0.5 kg 掛在 200 N/m 的彈簧上，平衡伸長量 x₀ = mg ÷ k = 0.5 × 9.81 ÷ 200 = 24.5 mm。
+          在平衡位置附近，淨回復力仍然是 −kx，所以週期公式完全不變，仍是 0.314 秒。
+        </p>
+        <p>
+          這也解釋了一個實用技巧：不知道 k 時，量懸掛後的伸長量 x₀ 就能反推週期。
+          代入 T = 2π√(x₀/g) = 2π√(0.024525 ÷ 9.81) = 0.314 秒，與直接用 m、k 算的結果相同。
+          月球上 g 比較小，伸長量會變小，但兩個因素同時抵消，週期不會變。
+        </p>
+
+        <h2>公式的限制：彈簧本身的質量與反推 k</h2>
+        <p>
+          T = 2π√(m/k) 假設彈簧是無質量的。實際的彈簧也會動，較精確的做法是把彈簧質量的三分之一加進 m。
+          若上例的彈簧質量是 0.1 kg：有效質量 = 0.5 + 0.1 ÷ 3 = 0.533 kg，
+          週期變成 2π√(0.5333 ÷ 200) = <strong>0.324</strong> 秒，比理想值多了約 3%。
+          彈簧質量比振動物體小很多時，這項修正可以忽略。
+        </p>
+        <p>
+          反過來，實驗室常用週期反推未知彈簧的 k。把公式改寫成 k = 4π²m ÷ T²。
+          若 0.5 kg 的砝碼量到週期 T = 0.5 秒，k = 4 × 9.8696 × 0.5 ÷ 0.25 = <strong>79.0</strong> N/m。
+          計時時建議量 10 次來回的總時間再除以 10，以降低人工按錶的誤差。
+        </p>
+
+        <h2>動手算算看</h2>
+        <p>
+          ∑ Calc Pro 提供這條公式的互動計算，欄位是質量 m（kg）與彈性係數 k（N/m），計算後給出一個週期數值。
+          輸入 m = 0.5、k = 200，會得到本文的 0.314。
+          質量如果是公克，請先換成公斤再輸入（500 g 要填 0.5）。
+        </p>
+      </div>
+
+      <div class="formula-interactive">
+        <div class="formula-interactive-head">
+          <span class="formula-interactive-title">∑ Calc · 簡諧週期(彈簧) #83</span>
+          <a class="formula-interactive-link" href="https://boboidvtw.github.io/?formula=83&utm_source=bobolabs&utm_medium=formula_article&utm_campaign=formula_lib" target="_blank" rel="noopener">在 ∑ Calc 開啟 ↗</a>
+        </div>
+        <iframe src="https://boboidvtw.github.io/?embed=1&formula=83" title="簡諧週期(彈簧)互動計算機" loading="lazy"></iframe>
+      </div>
+
+      <div class="formula-related">
+        <div class="formula-related-title">延伸閱讀</div>
+        <ul>
+          <li><a href="/formulas/newtons-second-law.html">牛頓第二定律 F = ma：週期公式的推導起點</a></li>
+          <li><a href="/formulas/kinetic-energy.html">動能 ½mv²：振動到平衡位置時的最大動能</a></li>
+          <li><a href="/formulas/gravitational-potential-energy.html">重力位能 mgh：垂直懸掛時的另一種位能</a></li>
+          <li><a href="/formulas/mechanical-work.html">功 W = Fd：拉伸彈簧所作的功</a></li>
+        </ul>
+      </div>
+
+      <p class="article-foot">
+          彈簧振子的週期 T = 2π√(m/k) 為普通物理教科書的標準結果（如 Halliday《Fundamentals of Physics》簡諧運動章節）；
+          彈簧質量的三分之一修正為力學教科書的常見近似。重力加速度取工程常用值 9.81 m/s²。
+          彈性係數、質量與車輛條件均為示範數字，不代表特定產品規格。數值計算已逐一驗算。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 Bobo Labs · <a href="/">labs.moneyai168.com</a></p></div></footer>
+
+  <script src="../writing/article.js" defer></script>
+</body>
+</html>

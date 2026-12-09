@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>把別人的 repo 改成評測題：標準答案要先驗算，作答要隔離 · Bobo Labs</title>
+  <meta name="description" content="評估一個 GitHub 手勢粒子機械實驗室專案，改寫成 AI 評測題，附 Python 驗算過的運動學標準答案，再讓兩個模型在隔離環境各自作答。流程、發現與踩坑。" />
+  <link rel="canonical" href="https://labs.moneyai168.com/writing/2026-12-07-ai-benchmarks-mechlab.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="article.css" />
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">∑</span>
+        <span class="brand-name">Bobo&nbsp;Labs</span>
+      </a>
+      <nav aria-label="主導覽">
+        <ul class="nav-list">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#writing">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/#writing">← 回 Writing &amp; Docs</a>
+      <p class="article-eyebrow">Writing · Daily log · 2026-12-07</p>
+      <h1 class="article-title">把別人的 repo 改成評測題：標準答案要先驗算，作答要隔離</h1>
+      <p class="article-lede">
+        我拿一個建立才一天、18 stars 的 MIT 專案「手勢控制 20 萬粒子機械實驗室」，改寫成評測題第 007 題。
+        重點不在題目本身，而在兩件事：README 的說法有一部分是誇大的，所以標準答案要自己驗算；
+        出題的我看過答案，所以作答必須交給沒有這段 context 的隔離 subagent。
+      </p>
+
+      <div class="article-body">
+        <h2>先評估 repo，不照 README 信</h2>
+        <p>
+          專案單一 commit、npm ci --ignore-scripts 加 build 都通過。內附的 MediaPipe WASM 與官方 0.10.35 逐 byte 相同，
+          原始碼沒有對外連線，也沒有 eval。本機跑 20 萬粒子是 60 FPS。
+        </p>
+        <p>
+          但有兩處和 README 對不上。Transform Feedback 是真的，可是「GPU 物理」只是彈簧追目標點。
+          機械臂是矩陣連乘，不是標準 D-H 參數。行星齒輪與曲柄滑塊的運動學則驗算正確。
+          這些差異直接決定題目要怎麼寫，不能照搬宣傳詞。
+        </p>
+
+        <h2>題目怎麼改</h2>
+        <p>
+          改成單一 HTML；MediaPipe 可走 CDN；拿掉原專案的錄屏器；保留自動展示，因為評測時常沒有攝影機；
+          禁用 3D 引擎，強制使用 Transform Feedback，避免作答者用現成函式庫繞過核心難度。
+        </p>
+
+        <h2>標準答案用 Python 先算過</h2>
+        <p>
+          題目附一張標準答案表：行星齒數 Z_p=24、裝配條件 96/3=32、傳動比 i=4、行星輪角速度 ω_p=−2ω_c、
+          相對行星架 −3ω_c，還有曲柄滑塊的精確解、凸輪半速、平面曲軸相位。
+          同時列出常見錯法：行星齒數算成 48、傳動比算成 3、自轉方向與公轉同向。
+          有了錯法清單，評分時能分辨「答錯」和「答對但寫法不同」。
+        </p>
+
+        <h2>作答必須隔離</h2>
+        <p>
+          出題的 session 看過原 repo 和標準答案，不能自己作答。我改派 general-purpose subagent，
+          用空的暫存資料夾、沒有本對話的 context，並在作答前刪掉本機的原 repo clone。
+          Opus 5.5 花 26 分鐘、89 次工具呼叫；Sonnet 5.5 花 24 分鐘、41 次工具呼叫，作答前先刪掉 Opus 的暫存。
+          兩份運動學都全對，都是 60 FPS。Opus 內建 35 項自我驗算。
+        </p>
+        <p>
+          差異在細節：Sonnet 版預設就要攝影機權限，引擎爆炸圖被裁切，機械臂辨識度偏低。
+          它在內建瀏覽器被擋時，還曾帶 attestation 重試，這件事是它自己回報的，我照實寫進 NOTES。
+          隔離也不完美：多了一段工作資料夾說明，用的是 subagent 而非獨立 session，模型別名也無法確認確切 ID。這些都記在各自的 NOTES。
+        </p>
+
+        <h2>量測踩坑：FPS 1.8 是環境，不是作品</h2>
+        <p>
+          兩份產出在 App 內建瀏覽器都量到 1.8 FPS。原因是 pane 不在畫面上時，rAF 被節流到約 600 ms 一幀。
+          對照組同樣只有 1.8，確認是環境。改用本機 Chrome headless 加 CDP 量測（Node 26 內建 WebSocket），
+          兩份用同一支腳本、同樣條件重量，才得到 60 FPS。
+        </p>
+        <p>
+          另一個不公平處：pane 只輸出 730 寬的截圖，Opus 的圖因此是 730×411；Sonnet 改用 CDP 拍到 1600×900，
+          解析度不一致，比較畫面細節時要扣掉這一項。
+        </p>
+
+        <h2>關鍵教訓</h2>
+        <div class="takeaway">
+          <p><strong>README 不是證據</strong>：Transform Feedback 為真、「GPU 物理」是彈簧、機械臂不是 D-H，逐項驗過才知道。</p>
+          <p><strong>標準答案先用程式算</strong>：Z_p=24、i=4 這類數字附上常見錯法，評分才有依據。</p>
+          <p><strong>看過答案的人不能作答</strong>：改派空 context 的 subagent，並刪掉本機原始碼。</p>
+          <p><strong>隔離的缺口要寫下來</strong>：subagent 非獨立 session、模型 ID 無法確認，各寫進 NOTES。</p>
+          <p><strong>先用對照組確認量測環境</strong>：1.8 FPS 對照組也是 1.8，問題在 rAF 節流，不在作品。</p>
+        </div>
+
+        <div class="article-foot">
+          來源：個人開發日誌 2026-12-07 · ai-benchmarks 第 007 題 · 2 個模型各 1 份作答 · 兩份運動學全對、60 FPS
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Bobo Labs</span>
+      <span>Built by hand. No frameworks.</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="article.js" defer></script>
+</body>
+</html>
