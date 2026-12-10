@@ -19,6 +19,12 @@ CNAME               Custom domain (labs.moneyai168.com)
 ```
 
 ## Changelog / 變更紀錄
+
+- **2026-12-10**（今日）— 由 /bobo-autopublish 全自主發布 1 篇文章：
+  `formulas/spring-potential-energy.html`（#84 · 物理 · Pro，½kx² 彈簧位能，200 N/m 拉長 10 cm = 1.00 J）。
+  Formula 卡片由 placeholder 轉為連結（Tier 一致，分類計數不動）。
+  通過 QA gate（紅線/結構/佔位/不覆蓋/LLM自評/數值驗算）自動上線。
+  Auto-published 1 draft from _pending/ via /bobo-autopublish on 2026-12-10.
 - **2026-12-09** — 由 /bobo-autopublish 全自主發布 2 篇文章：
   `formulas/spring-period.html`（#83 · 物理 · Pro，簡諧週期 T=2π√(m/k)，0.5 kg／200 N/m 得 0.314 s）、`2026-12-07-ai-benchmarks-mechlab.html`（把外部 repo 改成評測題：標準答案先驗算、作答隔離）。
   Writing 區依時間倒序插入；Formula 卡片由 placeholder 轉為連結（Tier 一致，分類計數不動）。
