@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>彈簧位能怎麼算？½kx² 公式拆解（200 N/m 拉長 10 cm 實例）· Bobo Labs</title>
+  <meta name="description" content="彈簧位能怎麼算？E = ½kx²。本文用 200 N/m 彈簧拉長 10 cm 的實例，算出儲存 1 焦耳，並說明為什麼形變加倍位能變 4 倍、單位不能用公分，以及彈力玩具、垂直懸掛的能量對照。" />
+  <meta property="og:title" content="彈簧位能怎麼算？½kx² 公式拆解" />
+  <meta property="og:description" content="200 N/m 的彈簧拉長 10 cm 儲存 1 焦耳，拉長 20 cm 儲存 4 焦耳。用實例講清彈簧位能 E = ½kx²，以及常見的單位與平均力陷阱。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://labs.moneyai168.com/formulas/spring-potential-energy.html" />
+  <link rel="canonical" href="https://labs.moneyai168.com/formulas/spring-potential-energy.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../writing/article.css" />
+  <link rel="stylesheet" href="formula.css" />
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "TechArticle", "headline": "彈簧位能怎麼算？½kx² 公式拆解", "url": "https://labs.moneyai168.com/formulas/spring-potential-energy.html", "datePublished": "2026-12-09", "inLanguage": "zh-Hant", "isPartOf": { "@type": "WebSite", "name": "Bobo Labs", "url": "https://labs.moneyai168.com/" } }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://labs.moneyai168.com/" },
+    { "@type": "ListItem", "position": 2, "name": "公式庫", "item": "https://labs.moneyai168.com/formulas/" },
+    { "@type": "ListItem", "position": 3, "name": "彈簧位能", "item": "https://labs.moneyai168.com/formulas/spring-potential-energy.html" }
+  ] }
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+    <script type="application/json" id="formula-check">
+  {
+    "expr": "0.5 * k * x ** 2",
+    "cases": [
+{"input":{"k":200,"x":0.1},"expect":1,"tol":0.0005,"text":"1.00"},
+{"input":{"k":200,"x":0.2},"expect":4,"tol":0.0005,"text":"4.00"},
+{"input":{"k":200,"x":0.05},"expect":0.25,"tol":0.0005,"text":"0.250"},
+{"expr":"k * x","input":{"k":200,"x":0.1},"expect":20,"tol":0.0001,"text":"20"},
+{"expr":"k * x","input":{"k":200,"x":0.2},"expect":40,"tol":0.0001,"text":"40"},
+{"expr":"(k * a + k * b) / 2","input":{"k":200,"a":0.1,"b":0.2},"expect":30,"tol":0.0001,"text":"30"},
+{"expr":"0.5 * k * (b ** 2 - a ** 2)","input":{"k":200,"a":0.1,"b":0.2},"expect":3,"tol":0.0005,"text":"3.00"},
+{"expr":"k * a * (b - a)","input":{"k":200,"a":0.1,"b":0.2},"expect":2,"tol":0.0005,"text":"2.00"},
+{"input":{"k":200,"x":10},"expect":10000,"tol":1,"text":"10,000"},
+{"expr":"x * sqrt(k / m)","input":{"k":200,"x":0.1,"m":0.5},"expect":2,"tol":0.0005,"text":"2.00"},
+{"input":{"k":500,"x":0.04},"expect":0.4,"tol":0.0005,"text":"0.400"},
+{"expr":"sqrt(2 * 0.5 * k * x ** 2 / m)","input":{"k":500,"x":0.04,"m":0.01},"expect":8.94427191,"tol":0.005,"text":"8.94"},
+{"input":{"k":400,"x":0.1},"expect":2,"tol":0.0005,"text":"2.00"},
+{"input":{"k":100,"x":0.1},"expect":0.5,"tol":0.0005,"text":"0.500"},
+{"expr":"m * g / k","input":{"m":0.5,"g":9.81,"k":200},"expect":0.024525,"tol":0.00005,"text":"24.5","scale":1000},
+{"expr":"0.5 * k * (m * g / k) ** 2","input":{"m":0.5,"g":9.81,"k":200},"expect":0.0601476,"tol":0.00005,"text":"0.0601"},
+{"expr":"m * g * (m * g / k)","input":{"m":0.5,"g":9.81,"k":200},"expect":0.1202954,"tol":0.0005,"text":"0.120"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark">∑</span><span class="brand-name">Bobo&nbsp;Labs</span></a><nav aria-label="主導覽"><ul class="nav-list"><li><a href="/#work">Work</a></li><li><a href="/#writing">Writing</a></li><li><a href="/formulas/">Formulas</a></li><li><a href="/#contact">Contact</a></li></ul></nav></div></header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/formulas/">← 回 Formula Library</a>
+      <p class="article-eyebrow">Formula · 物理 · #84 <span class="formula-tier formula-tier--pro">Pro</span></p>
+      <h1 class="article-title">彈簧位能怎麼算？½kx² 公式拆解（200 N/m 拉長 10 cm 實例）</h1>
+      <p class="article-meta">
+        <span class="article-meta-author">Amy</span>
+        <span class="article-meta-sep">·</span>
+        <span>2026-12-09</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time" data-reading-time>—</span>
+      </p>
+      <p class="article-lede">
+        彈性係數 200 N/m 的彈簧拉長 10 cm，儲存 1.00 焦耳的能量；拉長到 20 cm，儲存的是 4.00 焦耳，不是 2 焦耳。
+        這個差別來自 E = ½kx²：位能和形變的平方成正比。
+        本文用拉伸、彈力玩具與垂直懸掛三組實例，把 k、x 的單位和「為什麼是 ½」逐項算一遍。
+      </p>
+
+      <div class="article-body">
+        <div class="formula-box">
+          <div class="formula-box-eq">E = ½ k x²</div>
+          <div class="formula-box-note">E 為彈性位能（焦耳 J）· k 為彈簧的彈性係數（N/m，越大越硬）· x 為偏離自然長度的形變量（m，伸長或壓縮皆可）</div>
+        </div>
+
+        <table class="formula-vars">
+          <thead><tr><th>符號</th><th>意義</th><th>單位</th><th>典型值</th></tr></thead>
+          <tbody>
+            <tr><td>E</td><td>彈簧因形變而儲存的能量</td><td>J</td><td>桌上實驗彈簧 0.01–5 J</td></tr>
+            <tr><td>k</td><td>彈性係數：每形變 1 m 需要的力</td><td>N/m</td><td>實驗彈簧 20–500；汽車懸吊約 20,000</td></tr>
+            <tr><td>x</td><td>相對自然長度的伸長或壓縮量</td><td>m（不是 cm）</td><td>實驗中 0.01–0.2 m</td></tr>
+          </tbody>
+        </table>
+
+        <h2>為什麼是 ½kx²？力隨形變增加，所以要取平均</h2>
+        <p>
+          依虎克定律，拉長彈簧所需的力 F = kx 會隨 x 增加。對 k = 200 N/m 的彈簧，拉長 0.1 m 時需要 200 × 0.1 = 20 N，
+          拉長 0.2 m 時需要 40 N。能量等於力對位移所作的功（見<a href="/formulas/mechanical-work.html">功 W = Fd</a>），
+          但力不是定值，所以不能直接用最後的力乘以位移。
+        </p>
+        <p>
+          力從 0 線性增加到 kx，平均力是 ½kx，乘上位移 x 就得到 W = ½kx × x = ½kx²。
+          圖形上，這是 F–x 圖中底為 x、高為 kx 的三角形面積，所以才會有那個 ½。
+          這份功全部以彈性位能的形式存在彈簧裡，放手後可以轉回動能。
+        </p>
+
+        <h2>用真實數字算一遍：200 N/m 拉長 10 cm 儲存多少能量？</h2>
+        <p>
+          <strong>條件：</strong>k = 200 N/m，從自然長度拉長 10 cm，先換成 x = 0.1 m。
+        </p>
+        <ol>
+          <li>x² = 0.1 × 0.1 = 0.01 m²</li>
+          <li>k × x² = 200 × 0.01 = 2</li>
+          <li>E = ½ × 2 = <strong>1.00</strong> J</li>
+        </ol>
+        <p>
+          形變加倍會怎樣？x = 0.2 m 時，E = ½ × 200 × 0.04 = <strong>4.00</strong> J，是原本的 4 倍。
+          形變減半，x = 0.05 m，E = ½ × 200 × 0.0025 = <strong>0.250</strong> J，只剩 1/4。
+          位能對 x 是平方關係，所以要把能量變成 4 倍，形變只要變 2 倍；這也是彈簧越拉越吃力的原因。
+          壓縮與伸長只差正負號，平方之後消失，所以壓縮 10 cm 同樣儲存 1.00 J。
+        </p>
+
+        <h2>從 10 cm 拉到 20 cm 要多做多少功？</h2>
+        <p>
+          這是考題常見的設計。拉長到 0.1 m 時彈簧的力是 20 N，拉長到 0.2 m 時是 40 N，
+          這一段的平均力是 (20 + 40) ÷ 2 = 30 N，位移 0.1 m，所作的功是 30 × 0.1 = <strong>3.00</strong> J。
+          用位能差驗算：4.00 − 1.00 = 3.00 J，兩種算法一致。
+        </p>
+        <p>
+          如果直接拿起點的力 20 N 乘以 0.1 m，會得到 2.00 J，少算了一整焦耳，因為力在這一段不是 20 N。
+          把整段的 ΔE 用 ½k(x₂² − x₁²) 計算，比自己抓平均力更不容易出錯。
+        </p>
+
+        <div class="formula-callout">
+          <div class="formula-callout-title">⚠️ 常見錯誤：x 代公分，或把 ½ 漏掉</div>
+          <p style="margin: 0;">
+            題目寫「拉長 10 cm」，卻把 x = 10 直接代入：E = ½ × 200 × 10² = 10,000，
+            正確答案是 1 J。差了 10,000 倍，因為 x 在平方裡，單位差 100 倍，結果差 100² 倍。
+            公式要求 SI 單位：k 用 N/m、x 用 m，算出來才是焦耳。
+            另一個錯誤是漏掉 ½，直接算 kx²，會得到正確答案的兩倍，
+            因為把「最終的力」當成了整段位移的力。
+          </p>
+        </div>
+
+        <h2>彈力玩具實例：k = 500 N/m 壓縮 4 cm 能把飛鏢射多快？</h2>
+        <p>
+          玩具發射器的彈簧 k = 500 N/m，壓縮 x = 0.04 m：
+        </p>
+        <ul>
+          <li>E = ½ × 500 × 0.04² = ½ × 500 × 0.0016 = <strong>0.400</strong> J</li>
+          <li>假設能量全部轉成 10 g（0.01 kg）飛鏢的動能，依<a href="/formulas/kinetic-energy.html">動能 ½mv²</a>，v = √(2E ÷ m) = √(0.8 ÷ 0.01) = √80 = <strong>8.94</strong> m/s</li>
+        </ul>
+        <p>
+          實際上摩擦與彈簧本身的質量會吃掉一部分能量，真實速度會低一些，這裡的數字是理想值上限。
+          同一套邏輯也適用於 0.5 kg 的物體在 200 N/m 彈簧上：從 x = 0.1 m 放手，通過平衡位置時位能 1.00 J 全轉成動能，
+          速度 v = x√(k/m) = 0.1 × √(200 ÷ 0.5) = <strong>2.00</strong> m/s。
+          它的來回週期見<a href="/formulas/spring-period.html">彈簧振動週期</a>。
+        </p>
+
+        <h2>兩根彈簧組合後，同樣拉 10 cm 能量差多少？</h2>
+        <p>
+          先換算等效 k，再代入同一個公式。兩根 200 N/m 的彈簧：
+        </p>
+        <ul>
+          <li><strong>並聯</strong>：k = 200 + 200 = 400 N/m，拉長 0.1 m 時 E = ½ × 400 × 0.01 = <strong>2.00</strong> J，是單根的 2 倍。</li>
+          <li><strong>串聯</strong>：k = 1 ÷ (1/200 + 1/200) = 100 N/m，拉長 0.1 m 時 E = ½ × 100 × 0.01 = <strong>0.500</strong> J，只有單根的一半。</li>
+        </ul>
+        <p>
+          比較時要看清楚固定的是「形變」還是「力」。固定形變，越硬的彈簧儲存越多能量；
+          固定拉力 F 時，E = F² ÷ (2k)，反而是越軟的彈簧儲存越多能量。兩種比較條件的結論相反，不能混用。
+        </p>
+
+        <h2>垂直懸掛時，重力位能去了哪裡？</h2>
+        <p>
+          把 0.5 kg 的物體慢慢放到 200 N/m 的彈簧下，平衡時伸長量 x₀ = mg ÷ k = 0.5 × 9.81 ÷ 200 = 24.5 mm（0.024525 m）。
+        </p>
+        <ul>
+          <li>彈簧儲存的位能：E = ½ × 200 × 0.024525² = <strong>0.0601</strong> J</li>
+          <li>物體下降時失去的重力位能（見<a href="/formulas/gravitational-potential-energy.html">重力位能 mgh</a>）：mg x₀ = 0.5 × 9.81 × 0.024525 = <strong>0.120</strong> J</li>
+        </ul>
+        <p>
+          失去的 0.120 J 只有一半進了彈簧。如果真的是「放手後自由下落到平衡位置」，多出的能量會變成動能，
+          物體會衝過平衡位置繼續往下，這就是上下振動的起點。
+          要讓兩者相等，必須有外力（例如用手托著）慢慢放，那另一半能量由手吸收。
+        </p>
+
+        <h2>公式的適用範圍</h2>
+        <p>
+          E = ½kx² 假設彈簧遵守虎克定律，也就是 F 與 x 成正比。拉得太長超過彈性限度時，k 不再是常數，公式就不成立；
+          彈簧不是理想無質量，也會讓實測結果略有出入。實驗室常用不同 x 量出 E，再畫 E 對 x² 的圖，斜率就是 k/2，
+          這是確認彈簧是否仍在線性範圍內的簡單做法。
+        </p>
+
+        <h2>動手算算看</h2>
+        <p>
+          ∑ Calc Pro 提供這條公式的互動計算，欄位是彈性係數 k（N/m）與形變 x（m），計算後給出一個位能數值。
+          輸入 k = 200、x = 0.1，會得到本文的 1.00。
+          形變如果是公分，請先換成公尺再輸入（10 cm 要填 0.1）。
+        </p>
+      </div>
+
+      <div class="formula-interactive">
+        <div class="formula-interactive-head">
+          <span class="formula-interactive-title">∑ Calc · 彈簧位能 #84</span>
+          <a class="formula-interactive-link" href="https://boboidvtw.github.io/?formula=84&utm_source=bobolabs&utm_medium=formula_article&utm_campaign=formula_lib" target="_blank" rel="noopener">在 ∑ Calc 開啟 ↗</a>
+        </div>
+        <iframe src="https://boboidvtw.github.io/?embed=1&formula=84" title="彈簧位能互動計算機" loading="lazy"></iframe>
+      </div>
+
+      <div class="formula-related">
+        <div class="formula-related-title">延伸閱讀</div>
+        <ul>
+          <li><a href="/formulas/spring-period.html">彈簧振動週期 T = 2π√(m/k)：同一根彈簧的來回時間</a></li>
+          <li><a href="/formulas/kinetic-energy.html">動能 ½mv²：彈簧位能釋放後轉成的能量</a></li>
+          <li><a href="/formulas/gravitational-potential-energy.html">重力位能 mgh：垂直懸掛時另一種位能</a></li>
+          <li><a href="/formulas/mechanical-work.html">功 W = Fd：拉伸彈簧所作的功</a></li>
+        </ul>
+      </div>
+
+      <p class="article-foot">
+          彈性位能 E = ½kx² 為普通物理教科書的標準結果（如 Halliday《Fundamentals of Physics》功與能量章節）。
+          重力加速度取工程常用值 9.81 m/s²。彈性係數與玩具條件均為示範數字，不代表特定產品規格。數值計算已逐一驗算。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 Bobo Labs · <a href="/">labs.moneyai168.com</a></p></div></footer>
+
+  <script src="../writing/article.js" defer></script>
+</body>
+</html>
