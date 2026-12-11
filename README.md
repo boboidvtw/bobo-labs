@@ -19,6 +19,11 @@ CNAME               Custom domain (labs.moneyai168.com)
 ```
 
 ## Changelog / 變更紀錄
+- **2026-12-11**（今日）— 由 /bobo-autopublish 全自主發布 1 篇文章：
+  `formulas/kinetic-friction.html`（#86 · 物理 · Pro，動摩擦力 f = μmg，含推木箱、煞車距離與斜面實例）。
+  Formula 卡片由 placeholder 轉為連結、分類計數不變。
+  通過 QA gate（紅線/結構/佔位/不覆蓋/LLM自評/數值驗算）自動上線。
+  Auto-published 1 draft from _pending/ via /bobo-autopublish on 2026-12-11.
 
 - **2026-12-10**（今日）— 由 /bobo-autopublish 全自主發布 1 篇文章：
   `formulas/spring-potential-energy.html`（#84 · 物理 · Pro，½kx² 彈簧位能，200 N/m 拉長 10 cm = 1.00 J）。
