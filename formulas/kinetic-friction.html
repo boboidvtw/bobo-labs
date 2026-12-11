@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>動摩擦力怎麼算？f = μmg 公式拆解（50 kg 木箱 μ=0.4 實例）· Bobo Labs</title>
+  <meta name="description" content="動摩擦力怎麼算？f = μmg。本文用 50 kg 木箱、摩擦係數 0.4 的實例算出 196.13 牛頓，並說明質量單位、推力不夠與過大時的加速度、煞車距離與斜面上正向力變小的算法。" />
+  <meta property="og:title" content="動摩擦力怎麼算？f = μmg 公式拆解" />
+  <meta property="og:description" content="50 kg 的木箱在 μ = 0.4 的地面滑動，動摩擦力是 196.13 N。用實例講清 f = μmg 與質量單位、斜面的陷阱。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://labs.moneyai168.com/formulas/kinetic-friction.html" />
+  <link rel="canonical" href="https://labs.moneyai168.com/formulas/kinetic-friction.html" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../writing/article.css" />
+  <link rel="stylesheet" href="formula.css" />
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "TechArticle", "headline": "動摩擦力怎麼算？f = μmg 公式拆解", "url": "https://labs.moneyai168.com/formulas/kinetic-friction.html", "datePublished": "2026-12-10", "inLanguage": "zh-Hant", "isPartOf": { "@type": "WebSite", "name": "Bobo Labs", "url": "https://labs.moneyai168.com/" } }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://labs.moneyai168.com/" },
+    { "@type": "ListItem", "position": 2, "name": "公式庫", "item": "https://labs.moneyai168.com/formulas/" },
+    { "@type": "ListItem", "position": 3, "name": "動摩擦力", "item": "https://labs.moneyai168.com/formulas/kinetic-friction.html" }
+  ] }
+  </script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+    <script type="application/json" id="formula-check">
+  {
+    "expr": "mu * m * 9.80665",
+    "cases": [
+{"input":{"mu":0.4,"m":50},"expect":196.133,"tol":0.005,"text":"196.13"},
+{"input":{"mu":0.4,"m":100},"expect":392.266,"tol":0.005,"text":"392.27"},
+{"input":{"mu":0.2,"m":50},"expect":98.0665,"tol":0.005,"text":"98.07"},
+{"expr":"mu * 9.80665","input":{"mu":0.7},"expect":6.864655,"tol":0.005,"text":"6.86"},
+{"expr":"v ** 2 / (2 * mu * 9.80665)","input":{"v":20,"mu":0.7},"expect":29.1347489,"tol":0.005,"text":"29.13"},
+{"expr":"F - mu * m * 9.80665","input":{"F":250,"mu":0.4,"m":50},"expect":53.867,"tol":0.005,"text":"53.87"},
+{"expr":"(F - mu * m * 9.80665) / m","input":{"F":250,"mu":0.4,"m":50},"expect":1.07734,"tol":0.005,"text":"1.08"},
+{"expr":"mu * m * 9.80665 * d","input":{"mu":0.4,"m":50,"d":10},"expect":1961.33,"tol":0.005,"text":"1,961.33"},
+{"expr":"mu * m * 9.80665 * cos(radians(th))","input":{"mu":0.4,"m":50,"th":30},"expect":169.85616,"tol":0.005,"text":"169.86"},
+{"expr":"m * 9.80665 * sin(radians(th))","input":{"m":50,"th":30},"expect":245.16625,"tol":0.005,"text":"245.17"},
+{"input":{"mu":0.4,"m":50000},"expect":196133,"tol":1,"text":"196,133"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+  <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark">∑</span><span class="brand-name">Bobo&nbsp;Labs</span></a><nav aria-label="主導覽"><ul class="nav-list"><li><a href="/#work">Work</a></li><li><a href="/#writing">Writing</a></li><li><a href="/formulas/">Formulas</a></li><li><a href="/#contact">Contact</a></li></ul></nav></div></header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">On this page</div>
+      </aside>
+      <a class="back-link" href="/formulas/">← 回 Formula Library</a>
+      <p class="article-eyebrow">Formula · 物理 · #86 <span class="formula-tier formula-tier--pro">Pro</span></p>
+      <h1 class="article-title">動摩擦力怎麼算？f = μmg 公式拆解（50 kg 木箱 μ=0.4 實例）</h1>
+      <p class="article-meta">
+        <span class="article-meta-author">Amy</span>
+        <span class="article-meta-sep">·</span>
+        <span>2026-12-10</span>
+        <span class="article-meta-sep">·</span>
+        <span class="article-meta-time" data-reading-time>—</span>
+      </p>
+      <p class="article-lede">
+        50 kg 的木箱在摩擦係數 0.4 的水平地面上滑動，動摩擦力是 196.13 牛頓；質量加倍到 100 kg，摩擦力變成 392.27 牛頓。
+        這個結果來自 f = μmg：摩擦力只取決於接觸面的摩擦係數與物體重量，和滑動速度、接觸面積無關。
+        本文用推木箱、汽車煞車與斜面三組實例，把每一步的數字算一遍。
+      </p>
+
+      <div class="article-body">
+        <div class="formula-box">
+          <div class="formula-box-eq">f = μ m g</div>
+          <div class="formula-box-note">f 為動摩擦力（牛頓 N）· μ 為動摩擦係數（無單位）· m 為物體質量（kg）· g 為重力加速度（9.80665 m/s²）。適用於水平面上、只受重力與支撐力的滑動物體。</div>
+        </div>
+
+        <table class="formula-vars">
+          <thead><tr><th>符號</th><th>意義</th><th>單位</th><th>典型值</th></tr></thead>
+          <tbody>
+            <tr><td>f</td><td>物體滑動時，接觸面施加、方向與運動相反的力</td><td>N</td><td>木箱 50–400 N</td></tr>
+            <tr><td>μ</td><td>動摩擦係數：由兩個接觸面的材質決定</td><td>無單位</td><td>冰上 0.03；木頭對木頭約 0.2–0.4；乾燥柏油路輪胎約 0.7</td></tr>
+            <tr><td>m</td><td>物體質量</td><td>kg（不是 g）</td><td>日常物體 1–1000 kg</td></tr>
+            <tr><td>g</td><td>重力加速度</td><td>m/s²</td><td>9.80665（標準值）</td></tr>
+          </tbody>
+        </table>
+
+        <h2>為什麼是 μmg？摩擦力和正向力成正比</h2>
+        <p>
+          動摩擦力的基本模型是 f = μN，其中 N 是接觸面對物體的正向力（支撐力）。物體放在水平面上、沒有其他垂直方向的力時，
+          正向力等於重量：N = mg。把 N 代入就得到 f = μmg。
+        </p>
+        <p>
+          這個模型有兩個違反直覺的地方：第一，f 與接觸面積無關，把木箱側放或平放，摩擦力不變；
+          第二，一旦開始滑動，f 與速度無關（在一般速度範圍內）。
+          另外，物體靜止、還沒推動時的是「靜摩擦力」，最大值通常比動摩擦力大一些，
+          所以推動木箱的瞬間最吃力，開始滑動之後反而輕鬆一點。
+        </p>
+
+        <h2>用真實數字算一遍：50 kg 木箱，μ = 0.4，摩擦力多大？</h2>
+        <p>
+          <strong>條件：</strong>m = 50 kg，μ = 0.4，水平地面，g = 9.80665 m/s²。
+        </p>
+        <ol>
+          <li>重量 mg = 50 × 9.80665 = 490.3325 N，這也是正向力 N</li>
+          <li>f = μ × N = 0.4 × 490.3325 = <strong>196.13</strong> N</li>
+        </ol>
+        <p>
+          質量加倍，m = 100 kg：f = 0.4 × 100 × 9.80665 = <strong>392.27</strong> N，剛好是兩倍，因為 f 和 m 成正比。
+          把地面換成較滑的 μ = 0.2（同樣 50 kg）：f = 0.2 × 50 × 9.80665 = <strong>98.07</strong> N，
+          摩擦係數減半，摩擦力也減半。
+        </p>
+
+        <h2>推力 250 N 推這個木箱，加速度多少？</h2>
+        <p>
+          木箱滑動時，水平方向的合力 = 推力 − 動摩擦力。依<a href="/formulas/newtons-second-law.html">牛頓第二定律 F = ma</a>：
+        </p>
+        <ul>
+          <li>合力 = 250 − 196.13 = <strong>53.87</strong> N</li>
+          <li>加速度 a = 53.87 ÷ 50 = <strong>1.08</strong> m/s²</li>
+        </ul>
+        <p>
+          如果推力小於 196.13 N（例如 150 N），木箱一旦在滑動，合力為負，會逐漸減速直到停下；
+          若推力恰好等於摩擦力，木箱會以固定速度繼續滑動，這是「勻速」而不是「停下」。
+          很多人以為「有推力就要有加速」，其實勻速運動時推力和摩擦力是平衡的。
+        </p>
+
+        <div class="formula-callout">
+          <div class="formula-callout-title">⚠️ 常見錯誤：質量單位寫成公克，或把重量當質量再乘 g</div>
+          <p style="margin: 0;">
+            題目寫「50 kg」時 m = 50；若誤把 50 kg 換成 50,000 g 代入，f = 0.4 × 50,000 × 9.80665 = 196,133，
+            差了 1,000 倍。另一種錯誤是題目已經給重量 490.3 N，卻又乘上一次 g，
+            把重量再當成質量算，結果會多出約 9.8 倍。公式裡的 m 必須是 kg，
+            而且只乘一次 g。
+          </p>
+        </div>
+
+        <h2>汽車緊急煞車：μ = 0.7，20 m/s 要滑多遠？</h2>
+        <p>
+          輪胎鎖死滑行時，摩擦力就是動摩擦力。減速度 a = f ÷ m = μg，質量被消掉了：
+        </p>
+        <ul>
+          <li>a = 0.7 × 9.80665 = <strong>6.86</strong> m/s²（方向與運動相反）</li>
+          <li>以 20 m/s（72 km/h）起煞，滑行距離 d = v² ÷ (2μg) = 400 ÷ (2 × 0.7 × 9.80665) = <strong>29.13</strong> m</li>
+        </ul>
+        <p>
+          這裡有個重點：煞車距離和車重無關，只取決於 μ 和速度。速度加倍到 40 m/s，距離會變成 4 倍，
+          因為 v 在平方項。濕滑路面的 μ 較低，距離就會拉長；這裡的 0.7 只是乾燥柏油路的示範值，
+          不代表特定輪胎或路況。動能與距離的關係可參考<a href="/formulas/kinetic-energy.html">動能 ½mv²</a>。
+        </p>
+
+        <h2>摩擦力做了多少功？拖 10 公尺的能量損失</h2>
+        <p>
+          以固定速度把 50 kg 木箱（μ = 0.4）在地面上拖行 10 m，施力要抵消摩擦力，
+          依<a href="/formulas/mechanical-work.html">功 W = Fd</a>，作功 = 196.13 × 10 = <strong>1,961.33</strong> J。
+          這份能量不會儲存起來，而是變成木箱與地面的熱，這就是摩擦力被稱為「耗散力」的原因。
+          拖行距離加倍，損失的能量也加倍；而重力這類保守力則不同，作功只看起點與終點。
+        </p>
+
+        <h2>斜面上怎麼算？正向力變小，摩擦力也變小</h2>
+        <p>
+          在傾角 θ 的斜面上，正向力只剩重量垂直於斜面的分量：N = mg cosθ，
+          所以 f = μmg cosθ。仍以 50 kg、μ = 0.4，斜面傾角 30°：
+        </p>
+        <ul>
+          <li>摩擦力 f = 0.4 × 50 × 9.80665 × cos 30° = <strong>169.86</strong> N（比水平面的 196.13 N 小）</li>
+          <li>重力沿斜面向下的分量 mg sin30° = 50 × 9.80665 × 0.5 = <strong>245.17</strong> N</li>
+        </ul>
+        <p>
+          245.17 N 大於最大摩擦力，木箱會下滑。這是 f = μmg 不能在斜面直接套用的原因：
+          只要接觸面不是水平，就必須先乘上 cosθ。相關的能量計算可看<a href="/formulas/gravitational-potential-energy.html">重力位能 mgh</a>。
+        </p>
+
+        <h2>公式的適用範圍</h2>
+        <p>
+          f = μmg 是經驗模型，適用於乾燥、固體對固體的滑動，並且 μ 視為常數。
+          流體阻力（如空氣阻力、水中）與速度有關，不適用；滾動摩擦的係數也遠小於滑動摩擦。
+          μ 要靠實驗量測，不同資料表的數字常有出入，使用時請以實測或題目給定值為準。
+        </p>
+
+        <h2>動手算算看</h2>
+        <p>
+          ∑ Calc Pro 提供這條公式的互動計算，欄位是摩擦係數與質量（kg），重力加速度已內建，計算後給出一個摩擦力數值（N）。
+          輸入摩擦係數 0.4、質量 50，會得到本文的 196.13。質量如果是公克，請先換成公斤再輸入（50,000 g 要填 50）。
+        </p>
+      </div>
+
+      <div class="formula-interactive">
+        <div class="formula-interactive-head">
+          <span class="formula-interactive-title">∑ Calc · 動摩擦力 #86</span>
+          <a class="formula-interactive-link" href="https://boboidvtw.github.io/?formula=86&utm_source=bobolabs&utm_medium=formula_article&utm_campaign=formula_lib" target="_blank" rel="noopener">在 ∑ Calc 開啟 ↗</a>
+        </div>
+        <iframe src="https://boboidvtw.github.io/?embed=1&formula=86" title="動摩擦力互動計算機" loading="lazy"></iframe>
+      </div>
+
+      <div class="formula-related">
+        <div class="formula-related-title">延伸閱讀</div>
+        <ul>
+          <li><a href="/formulas/newtons-second-law.html">牛頓第二定律 F = ma：合力與加速度的關係</a></li>
+          <li><a href="/formulas/mechanical-work.html">功 W = Fd：摩擦力消耗的能量</a></li>
+          <li><a href="/formulas/kinetic-energy.html">動能 ½mv²：煞車前的能量</a></li>
+          <li><a href="/formulas/gravitational-potential-energy.html">重力位能 mgh：斜面上的能量</a></li>
+        </ul>
+      </div>
+
+      <p class="article-foot">
+          動摩擦力 f = μN 為普通物理教科書的標準經驗模型（如 Halliday《Fundamentals of Physics》力與運動章節）。
+          重力加速度取標準值 9.80665 m/s²。摩擦係數與情境均為示範數字，不代表特定材質或產品規格。數值計算已逐一驗算。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><p>© 2026 Bobo Labs · <a href="/">labs.moneyai168.com</a></p></div></footer>
+
+  <script src="../writing/article.js" defer></script>
+</body>
+</html>
