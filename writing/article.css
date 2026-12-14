@@ -32,10 +32,10 @@
 }
 
 .article-title {
-  font-size: clamp(2rem, 1.2rem + 3.5vw, 3.5rem);
-  line-height: 1.05;
+  font-size: clamp(2rem, 1.2rem + 3.5vw, 3rem);
+  line-height: 1.25;
   letter-spacing: -0.035em;
-  font-weight: 800;
+  font-weight: 700;
   max-width: 18ch;
 }
 
@@ -71,7 +71,7 @@
 .article-body code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background: oklch(95% 0 0);
+  background: var(--bg-surface);
   padding: 0.1rem 0.35rem;
 }
 
@@ -79,7 +79,7 @@
 .article-body pre {
   margin-top: 1.1rem;
   padding: 0.9rem 1rem;
-  background: oklch(95% 0 0);
+  background: var(--bg-surface);
   overflow-x: auto;
   line-height: 1.55;
 }
@@ -111,7 +111,7 @@
   margin-top: 2rem;
   padding: 1.5rem 1.75rem;
   border-left: 3px solid var(--color-accent);
-  background: oklch(96.5% 0 0);
+  background: var(--bg-surface);
 }
 .takeaway p { margin-top: 0.6rem; }
 .takeaway p:first-child { margin-top: 0; }
@@ -280,25 +280,25 @@
 
 /* 7. 多色 callout（除原本 warning 色外，新增 info / tip / key）-- */
 .formula-callout--info {
-  background: oklch(96% 0.03 230);
-  border-left-color: oklch(60% 0.16 230);
+  background: var(--bg-surface);
+  border-left-color: var(--accent-mist-blue);
 }
 .formula-callout--info .formula-callout-title {
-  color: oklch(40% 0.18 230);
+  color: var(--accent-mist-blue);
 }
 .formula-callout--tip {
-  background: oklch(97% 0.04 150);
-  border-left-color: oklch(58% 0.16 150);
+  background: var(--bg-surface);
+  border-left-color: var(--accent-sage-green);
 }
 .formula-callout--tip .formula-callout-title {
-  color: oklch(35% 0.16 150);
+  color: var(--accent-sage-green);
 }
 .formula-callout--key {
-  background: oklch(96% 0.04 290);
-  border-left-color: oklch(55% 0.18 290);
+  background: var(--bg-surface);
+  border-left-color: var(--text-twilight);
 }
 .formula-callout--key .formula-callout-title {
-  color: oklch(38% 0.20 290);
+  color: var(--text-twilight);
 }
 
 /* 8. inline anchor link 樣式（hover 時 # 符號出現）-------------- */
@@ -335,4 +335,18 @@
    <pre> 是 white-space: pre，不受影響，在區塊內橫向捲動（見上方 .article-body pre）。 */
 @media (max-width: 40rem) {
   .article-wrap { overflow-wrap: anywhere; }
+}
+
+.article-body, .article-lede { line-height: 1.75; }
+.article-body { max-width: 38em; }
+.article-body a, .article-lede a { color: var(--accent-mist-blue); text-decoration: underline; text-underline-offset: 0.2em; }
+.article-body pre { border-radius: 12px; }
+.article-body pre code { font-size: 0.9375rem; line-height: 1.65; }
+.article-toc-list a.is-active { text-decoration: underline; }
+.article--enhanced .article-body .anchor-link:focus-visible { opacity: 1; }
+.article-body table { display: block; max-width: 100%; overflow-x: auto; }
+.takeaway { border-radius: 0 12px 12px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .article--enhanced .formula-box:hover { transform: none; }
+  .reading-progress::after { transition: none; }
 }
