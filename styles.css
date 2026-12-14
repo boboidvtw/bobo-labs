@@ -405,3 +405,13 @@ body { overflow-wrap: anywhere; }
   *, *::before, *::after { animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   .btn:hover { transform: none; }
 }
+
+/* Original 3:2 exploration artwork; preserve the full scene at every width. */
+.hero-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+.hero-copy, .hero-visual { min-width: 0; }
+.hero-visual img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 12px; }
+.hero-visual figcaption { margin-top: 0.75rem; color: var(--text-secondary); font-size: 0.8125rem; }
+@media (min-width: 64rem) {
+  .hero-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem; }
+  .hero-title { font-size: clamp(2.25rem, 3.6vw, 3rem); }
+}
