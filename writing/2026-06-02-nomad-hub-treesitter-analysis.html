@@ -6,8 +6,8 @@
   <title>先 spike 再選路 — nomad-hub Analysis tab 從失效 CLI 到 tree-sitter 知識圖 · Bobo Labs</title>
   <meta name="description" content="原本「uv run understand 永遠失敗」的結論是錯的。勘查發現 @understand-anything/core 是已 build 的 TS 套件，可從 Node 直接呼叫結構層：零 LLM、零認證、deterministic。commit 0876f25，測試 198→213，三個坑：~ 路徑未展開、Python import 邊 0 條、測試污染真實 data/。" />
   <link rel="canonical" href="https://labs.moneyai168.com/writing/2026-06-02-nomad-hub-treesitter-analysis.html" />
-  <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="article.css" />
+  <link rel="stylesheet" href="../styles.css?v=20261215" />
+  <link rel="stylesheet" href="article.css?v=20261215" />
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>

@@ -6,8 +6,8 @@
   <title>JSON parity 的正確答案是不重序列化 — Headroom M13/M14/M15 三片壓縮策略 · Bobo Labs</title>
   <meta name="description" content="一個 session 連推 diff、search、JSON 三片內容感知壓縮策略。M15 最重要的洞見：截斷 JSON 後若走 parse→重序列化路線，Python json.dumps 把 1.10 正規化成 1.1，Rust serde_json 保留 1.10——parity 破掉。解法是根本不重序列化：byte-level 結構掃描、照抄元素切片。" />
   <link rel="canonical" href="https://labs.moneyai168.com/writing/2026-06-22-headroom-m13-m14-m15.html" />
-  <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="article.css" />
+  <link rel="stylesheet" href="../styles.css?v=20261215" />
+  <link rel="stylesheet" href="article.css?v=20261215" />
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
