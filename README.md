@@ -4,8 +4,8 @@
 
 Personal corner / 個人角落：<https://labs.moneyai168.com>
 
-Hand-written Swiss-style static site. No framework, no build step, zero dependencies.
-手寫 Swiss 風格靜態站，無框架、無建置、零依賴。
+Hand-written static site with Bobo Labs brand tokens. No framework or build step.
+手寫靜態站，以 Bobo Labs 共用品牌變數維護；無框架、無建置步驟。網站目前載入 Cloudflare Web Analytics，公式頁另嵌入外部計算機。
 
 ## Structure / 結構
 
@@ -18,7 +18,21 @@ writing/
 CNAME               Custom domain (labs.moneyai168.com)
 ```
 
+## 品牌與驗證
+
+品牌來源：[v1.0 規範](docs/brand/Bobo-Labs-Guidelines.md)。套用範圍、驗證結果與未完成事項見 [2026-12-14 紀錄](docs/brand/2026-12-14-rollout.md)。
+
+```sh
+python3 scripts/check_site.py
+python3 scripts/test_regen_sitemap.py
+python3 scripts/test_verify_formula_math.py
+python3 scripts/verify_formula_math.py --optional formulas/*.html
+```
+
+`--optional` 會略過未宣告 formula-check 的頁面，不能當成每篇公式都已驗算。離線檢查不涵蓋外部連線、瀏覽器排版或完整無障礙驗收。
+
 ## Changelog / 變更紀錄
+- **2026-12-14** — 套用炭灰／陶土紅品牌色、首頁文案、字體備援、鍵盤焦點與減少動態效果；同步調整文章與公式共用元件。公式索引改以實際 108 篇文章計數，移除過期的待撰寫說明。新增站內檔案引用、索引數量與色票對比檢查。
 - **2026-12-11**（今日）— 由 /bobo-autopublish 全自主發布 1 篇文章：
   `formulas/kinetic-friction.html`（#86 · 物理 · Pro，動摩擦力 f = μmg，含推木箱、煞車距離與斜面實例）。
   Formula 卡片由 placeholder 轉為連結、分類計數不變。

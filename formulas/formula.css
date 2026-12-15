@@ -13,19 +13,19 @@
   vertical-align: 0.18em;
 }
 .formula-tier--free {
-  background: oklch(95% 0.04 150);
-  color: oklch(35% 0.14 150);
+  background: var(--accent-sage-green);
+  color: var(--ink);
 }
 .formula-tier--pro {
-  background: oklch(94% 0.06 70);
-  color: oklch(40% 0.18 70);
+  background: var(--accent-sand-yellow);
+  color: var(--ink);
 }
 
 /* 公式展示 box（LaTeX-style 大號顯示）-------------------------------------- */
 .formula-box {
   margin: 2rem 0 1.25rem;
   padding: 1.75rem 1.5rem;
-  background: oklch(99% 0 0);
+  background: var(--bg-surface);
   border: 1px solid var(--color-line);
   border-left: 3px solid var(--color-accent);
   border-radius: 0.5rem;
@@ -79,7 +79,7 @@
 /* 互動計算 iframe ------------------------------------------------------- */
 .formula-interactive {
   margin: 2.5rem 0;
-  background: oklch(97% 0 0);
+  background: var(--bg-surface);
   border: 1px solid var(--color-line);
   border-radius: 0.5rem;
   overflow: hidden;
@@ -87,7 +87,7 @@
 .formula-interactive-head {
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--color-line);
-  background: oklch(98% 0 0);
+  background: var(--bg-surface);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -122,8 +122,8 @@
 .formula-callout {
   margin: 1.5rem 0;
   padding: 1rem 1.25rem;
-  background: oklch(97% 0.02 60);
-  border-left: 3px solid oklch(70% 0.16 60);
+  background: var(--bg-surface);
+  border-left: 3px solid var(--accent-sand-yellow);
   border-radius: 0.25rem;
   font-size: 0.95rem;
 }
@@ -132,7 +132,7 @@
   font-size: 0.8125rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: oklch(45% 0.14 60);
+  color: var(--accent-sand-yellow);
   margin-bottom: 0.4rem;
 }
 
@@ -140,7 +140,7 @@
 .formula-related {
   margin: 2rem 0;
   padding: 1.25rem 1.5rem;
-  background: oklch(98% 0 0);
+  background: var(--bg-surface);
   border-radius: 0.5rem;
   font-size: 0.95rem;
 }
@@ -176,12 +176,12 @@
   margin: 2rem 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: 0.75rem;
 }
 .formula-card {
   padding: 1rem 1.1rem;
-  background: oklch(99% 0 0);
+  background: var(--bg-surface);
   border: 1px solid var(--color-line);
   border-radius: 0.5rem;
   transition: border-color var(--duration) var(--ease),
@@ -192,8 +192,8 @@
   transform: translateY(-2px);
 }
 .formula-card.is-placeholder {
-  opacity: 0.55;
-  background: oklch(97% 0 0);
+  opacity: 1;
+  background: var(--bg-surface);
 }
 .formula-card a {
   text-decoration: none;
@@ -238,3 +238,8 @@
   font-size: 0.875rem;
   color: var(--color-muted);
 }
+
+.formula-card.is-placeholder { border-style: dashed; }
+.formula-related a, .formula-interactive-link { color: var(--accent-mist-blue); text-decoration: underline; }
+.formula-grid, .formula-box, .formula-related { min-width: 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .formula-card:hover { transform: none; } }

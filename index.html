@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bobo Labs — 邊學邊做，做完就分享</title>
   <meta name="description" content="Bobo Labs — 我的個人角落，分享做過的小專案與學習筆記。" />
+  <link rel="canonical" href="https://labs.moneyai168.com/" />
+  <meta name="theme-color" content="#2B2D31" />
   <link rel="stylesheet" href="styles.css" />
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -14,17 +16,17 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark">∑</span>
+      <a class="brand" href="/" aria-label="Bobo Labs 首頁">
+        <span class="brand-mark" aria-hidden="true">∑</span>
         <span class="brand-name">Bobo&nbsp;Labs</span>
       </a>
       <nav aria-label="主導覽">
         <ul class="nav-list">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#writing">Writing</a></li>
+          <li><a href="#work">專案</a></li>
+          <li><a href="#writing">筆記</a></li>
           <li><a href="#daily">日常記事</a></li>
-          <li><a href="/formulas/">Formulas</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="/formulas/">公式</a></li>
+          <li><a href="#contact">聯絡</a></li>
         </ul>
       </nav>
     </div>
@@ -32,21 +34,26 @@
 
   <main>
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="wrap">
-        <p class="eyebrow">Learning &amp; building · Taiwan</p>
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+        <p class="eyebrow">Learning &amp; Building · Taiwan</p>
         <h1 id="hero-heading" class="hero-title">
           邊學邊做，<br />
           做完就<span class="accent">分享</span>。
         </h1>
         <p class="hero-lede">
-          Bobo Labs 是我自己的角落 —— 放我做過的小專案、寫過的筆記，
-          和一路學習途中覺得值得記下來的東西。
-          不為接案，純粹想把做出來的東西攤出來分享。
+          我在臺灣做 AI 實驗、寫小工具，也把踩過的坑整理成筆記。
+          你可以直接拿去試，或從這裡接著做。
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">看看做了什麼</a>
-          <a class="btn btn-ghost" href="#writing">讀筆記</a>
+          <a class="btn btn-primary" href="#work">瀏覽專案</a>
+          <a class="btn btn-ghost" href="#writing">讀工程筆記</a>
         </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="assets/deep-sea-to-stars.png" width="1536" height="1024" fetchpriority="high" alt="登山者站在峭壁上，身旁是機房，遠處火箭升空。海面下有深海探測器，星空中可見太空望遠鏡與星際探測器。" />
+          <figcaption>從深海到星空 · 探索主題概念圖</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -60,7 +67,7 @@
         <ul class="project-grid">
           <li class="project-card project-card--lead">
             <div class="project-meta">
-              <span class="tag">Web App</span>
+              <span class="tag tag--utility">Web App</span>
               <span class="tag tag--live">Live</span>
             </div>
             <h3 class="project-title">∑ Calc Pro</h3>
@@ -80,7 +87,7 @@
 
           <li class="project-card">
             <div class="project-meta">
-              <span class="tag">Extension</span>
+              <span class="tag tag--utility">Extension</span>
               <span class="tag tag--live">已上架</span>
               <span class="tag tag--live">Open source</span>
             </div>
@@ -102,7 +109,7 @@
 
           <li class="project-card">
             <div class="project-meta">
-              <span class="tag">Infra</span>
+              <span class="tag tag--infra">AI Infrastructure</span>
               <span class="tag tag--private">Private</span>
             </div>
             <h3 class="project-title">Antigravity-Stack</h3>
@@ -157,7 +164,7 @@
       <div class="wrap">
         <div class="section-head">
           <span class="section-index">02</span>
-          <h2 id="writing-heading">Writing &amp; Docs</h2>
+          <h2 id="writing-heading">工程筆記</h2>
         </div>
         <ul class="link-list">
           <li>
@@ -906,6 +913,7 @@
           <li><a href="mailto:boboidvtw+labs@gmail.com">boboidvtw+labs@gmail.com</a></li>
           <li><a href="https://github.com/boboidvtw" target="_blank" rel="noopener">github.com/boboidvtw</a></li>
         </ul>
+        <p class="privacy-note">網站連線說明：本站目前載入 Cloudflare Web Analytics；公式頁另嵌入外部計算機。各工具的資料處理方式需依其版本分別確認。</p>
       </div>
     </section>
   </main>
@@ -913,7 +921,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© <span id="year"></span> Bobo Labs</span>
-      <span class="footer-note">Built by hand. No frameworks.</span>
+      <span class="footer-note">Learning &amp; Building · Taiwan</span>
     </div>
   </footer>
 

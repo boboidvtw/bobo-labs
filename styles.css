@@ -1,30 +1,45 @@
-/* Bobo Labs — Swiss / International typographic single page
+/* Bobo Labs — brand v1 shared site styles
    Design tokens first, then layout. Edit tokens to re-skin the whole site. */
 
 :root {
-  /* Color — disciplined: near-white, near-black ink, one accent */
-  --color-bg: oklch(98.5% 0 0);
-  --color-ink: oklch(17% 0 0);
-  --color-muted: oklch(46% 0 0);
-  --color-line: oklch(87% 0 0);
-  --color-accent: oklch(57% 0.21 27);
-  --color-accent-ink: oklch(98% 0 0);
+  /* Brand v1: semantic tokens; legacy aliases keep existing articles compatible. */
+  color-scheme: dark;
+  --bg-canvas: #2B2D31;
+  --bg-surface: #34373C;
+  --text-primary: #F2F3F5;
+  --text-secondary: #B5BAC1;
+  --border-hairline: rgba(255,255,255,0.12);
+  --border-control: #9099A3;
+  --accent-terracotta: #C66B6B;
+  --text-terracotta: #E99B99;
+  --accent-mist-blue: #7FA8BD;
+  --accent-sage-green: #9BB87C;
+  --accent-sand-yellow: #E9C77B;
+  --accent-twilight: #B48CA6;
+  --text-twilight: #C9A5BE;
+  --ink: #101214;
+  --color-bg: var(--bg-canvas);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-line: var(--border-hairline);
+  --color-accent: var(--text-terracotta);
+  --color-accent-ink: var(--ink);
 
-  /* Type — system stack, zero dependency; mono for technical labels */
-  --font-sans: "Helvetica Neue", "Inter", system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", monospace;
+  /* Local fonts first; no external font requests or missing font URLs. */
+  --font-sans: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "JetBrains Mono", Menlo, Consolas, monospace;
 
   --text-eyebrow: 0.8125rem;
-  --text-body: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
-  --text-h2: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
-  --text-hero: clamp(2.75rem, 1rem + 8vw, 7rem);
+  --text-body: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --text-h2: clamp(1.5rem, 1.2rem + 2vw, 2rem);
+  --text-hero: clamp(2.25rem, 1.2rem + 4vw, 4rem);
 
   /* Space — modular rhythm, not uniform padding everywhere */
   --space-section: clamp(4.5rem, 3rem + 7vw, 9rem);
-  --wrap-max: 76rem;
-  --wrap-pad: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+  --wrap-max: 75rem;
+  --wrap-pad: clamp(1rem, 3vw, 1.5rem);
 
-  --duration: 320ms;
+  --duration: 160ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -37,7 +52,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: var(--text-body);
-  line-height: 1.55;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -63,7 +78,7 @@ a { color: inherit; }
 .skip-link:focus { left: 0; }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--accent-sand-yellow);
   outline-offset: 3px;
 }
 
@@ -86,17 +101,18 @@ a { color: inherit; }
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.28em;
   text-decoration: none;
   font-weight: 700;
   letter-spacing: -0.02em;
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
+  padding-block: 0.5em;
 }
 .brand-mark {
   font-family: var(--font-mono);
-  color: var(--color-accent);
-  font-size: 1.25rem;
+  color: var(--accent-terracotta);
+  font-size: 1em;
 }
 
 .nav-list {
@@ -129,16 +145,15 @@ a { color: inherit; }
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--color-muted);
   margin-bottom: 1.75rem;
 }
 
 .hero-title {
   font-size: var(--text-hero);
-  line-height: 0.98;
+  line-height: 1.16;
   letter-spacing: -0.035em;
-  font-weight: 800;
+  font-weight: 700;
   max-width: 16ch;
 }
 .hero-title .accent { color: var(--color-accent); }
@@ -196,7 +211,7 @@ a { color: inherit; }
 .section-head h2 {
   font-size: var(--text-h2);
   letter-spacing: -0.03em;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .work, .writing, .contact { padding-block: var(--space-section); }
@@ -206,7 +221,7 @@ a { color: inherit; }
 .project-grid {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   background: var(--color-line);
   border: 1px solid var(--color-line);
@@ -221,7 +236,7 @@ a { color: inherit; }
   min-height: 16rem;
   transition: background-color var(--duration) var(--ease);
 }
-.project-card:hover { background: oklch(96% 0 0); }
+.project-card:hover { background: var(--bg-surface); }
 .project-card--lead { grid-column: 1 / -1; }
 
 .project-meta { display: flex; gap: 0.5rem; }
@@ -329,7 +344,7 @@ a { color: inherit; }
 }
 
 /* Responsive ------------------------------------------------------------- */
-@media (max-width: 40rem) {
+@media (max-width: 47.99rem) {
   .project-grid { grid-template-columns: 1fr; }
   .nav-list { gap: 1.1rem; }
 }
@@ -359,4 +374,44 @@ a { color: inherit; }
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Brand components and narrow-screen safeguards. */
+html { scroll-padding-top: 8rem; }
+body { overflow-wrap: anywhere; }
+.nav-list a { display: inline-flex; align-items: center; min-height: 44px; }
+.nav-list a[aria-current="page"] { color: var(--text-primary); text-decoration: underline; text-underline-offset: 0.35em; }
+.btn { min-height: 44px; border-radius: 8px; border-color: var(--border-control); }
+.btn-primary { background: var(--accent-terracotta); color: var(--ink); border-color: var(--accent-terracotta); }
+.btn-primary:hover { background: var(--text-terracotta); color: var(--ink); text-decoration: underline; }
+.btn-ghost:hover { background: var(--bg-surface); color: var(--text-primary); }
+.project-card { background: var(--bg-surface); min-width: 0; }
+.project-grid { border-radius: 12px; overflow: hidden; }
+.project-meta, .project-foot { flex-wrap: wrap; gap: 0.5rem; }
+.project-link { min-height: 44px; display: inline-flex; align-items: center; }
+.project-desc a, .privacy-note a { color: var(--accent-mist-blue); text-decoration: underline; text-underline-offset: 0.2em; }
+.tag { border-radius: 4px; }
+.tag--infra { color: var(--accent-mist-blue); }
+.tag--utility { color: var(--accent-sand-yellow); }
+.tag--retro { color: var(--text-twilight); }
+.privacy-note { margin-top: 2rem; color: var(--text-secondary); font-size: 0.9375rem; max-width: 38em; }
+@media (max-width: 47.99rem) {
+  .header-inner { height: auto; flex-wrap: wrap; padding-block: 0.5rem; }
+  .site-header nav { width: 100%; }
+  .nav-list { justify-content: space-between; flex-wrap: wrap; gap: 0 0.5rem; }
+  .project-card { padding: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .btn:hover { transform: none; }
+}
+
+/* Original 3:2 exploration artwork; preserve the full scene at every width. */
+.hero-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+.hero-copy, .hero-visual { min-width: 0; }
+.hero-visual img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 12px; }
+.hero-visual figcaption { margin-top: 0.75rem; color: var(--text-secondary); font-size: 0.8125rem; }
+@media (min-width: 64rem) {
+  .hero-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem; }
+  .hero-title { font-size: clamp(2.25rem, 3.6vw, 3rem); }
 }
