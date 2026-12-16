@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>從深海到星空：Bobo Labs 首頁改版紀錄 · Bobo Labs</title>
+  <meta name="description" content="恢復探索主圖、套用深色品牌樣式，並修正正式部署後的新 HTML 與舊 CSS 混用：一次包含驗證範圍與未完成項目的改版紀錄。" />
+  <link rel="canonical" href="https://labs.moneyai168.com/writing/2026-12-16-deep-sea-to-stars-redesign.html" />
+  <link rel="stylesheet" href="../styles.css?v=20261215" />
+  <link rel="stylesheet" href="article.css?v=20261215" />
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8a8bc7d0871a4710b8d8a1cf8ab92e1c"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#article">跳到主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">∑</span>
+        <span class="brand-name">Bobo&nbsp;Labs</span>
+      </a>
+      <nav aria-label="主導覽">
+        <ul class="nav-list">
+          <li><a href="/#work">作品</a></li>
+          <li><a href="/#writing">筆記</a></li>
+          <li><a href="/#contact">聯絡</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article" class="article article--enhanced">
+    <article class="article-wrap">
+      <aside class="article-toc" aria-label="目錄">
+        <div class="article-toc-title">文章目錄</div>
+      </aside>
+      <a class="back-link" href="/#writing">← 回文章列表</a>
+      <p class="article-eyebrow">實作筆記 · <time datetime="2026-12-16">2026-12-16</time> · Bobo</p>
+      <h1 class="article-title">從深海到星空：Bobo Labs 首頁改版紀錄</h1>
+      <p class="article-lede">恢復探索主圖、套用深色品牌樣式，並修正正式部署後的新 HTML 與舊 CSS 混用：一次包含驗證範圍與未完成項目的改版紀錄。</p>
+
+      <div class="article-body">
+
+<p>2026 年 12 月 14 日至 15 日，Bobo Labs 完成了一輪首頁與共用樣式更新：把「從深海到星空」主圖放上首頁，套用深色品牌配色，也整理公式索引的文章計數。</p>
+<p>過程中最值得記下的，是正式發布之後才看見的問題：主圖已經出現，頁面卻還套著舊版淺色樣式，圖片也超出了畫面。部署成功只是其中一個檢查點，還需要確認讀者實際拿到的內容。</p>
+<h2>先讓原本的主圖真正出現在網站上</h2>
+<p>這張圖把登山者、機房、深海探測器、火箭與太空探測意象放在同一幅畫面裡。它適合作為探索主題的概念圖，而不是實際場景照片或工程配置圖。</p>
+<figure><img src="../assets/deep-sea-to-stars.png" width="1536" height="1024" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px" alt="登山者站在機房旁的峭壁上，海面下有深海探測器，遠方火箭升空，星空中有太空望遠鏡與探測器。" /><figcaption>從深海到星空：AI 生成的探索主題概念圖，保留完整 3:2 構圖。</figcaption></figure>
+<p>最初的儲存空間連結無法開啟。後來從原生成工作檔找到可讀取的 PNG，確認尺寸為 1536 × 1024，再將它納入網站的 <code>assets/deep-sea-to-stars.png</code>。因此，本次解決的是網站有可部署的圖片來源；原儲存空間連結並沒有因此被修復。</p>
+<p>版面上，桌面採文字與圖片 5:7 分欄，窄螢幕改為文字在前、圖片在後。圖片使用自動高度保留比例，並附上替代文字與概念圖說明。</p>
+<h2>深色配色要連同文章與公式頁一起處理</h2>
+<p>當時有 231 個 HTML 頁面引用共用樣式。如果只把背景改暗、文字改亮，舊的程式碼區塊與提示框仍可能留著淺色底，閱讀對比就會出問題。</p>
+<p>這次以炭灰 <code>#2B2D31</code> 作為畫布、<code>#34373C</code> 作為內容表面，搭配陶土紅及灰藍等品牌色。一般文字與小字另用適合深底的明亮色值，共用 CSS 保留舊變數別名，讓既有頁面能沿用。</p>
+<p>文章程式碼區、公式卡片和提示框也同步調整。字型先使用本機字型與系統備援；這次尚未完成字型檔的自行託管。</p>
+<h2>把「公式數」和「文章篇數」分清楚</h2>
+<p>公式索引原先顯示的 112 包含已合併到其他文章的公式變體。若讀者把它理解成可以逐篇開啟的文章數，就會對不上列表。</p>
+<p>這次改以實際卡片計數，標示為 108 篇，六類分別是 34、20、21、12、11、10 篇，並保留合併說明。這是統計口徑與文案的整理，沒有更改公式計算邏輯。</p>
+<h2>部署成功後，正式頁面仍然混用了舊 CSS</h2>
+<p>PR #1 合併後，GitHub Pages 建置與部署均成功。打開正式首頁時，主圖的原始尺寸也讀得到，但背景仍是舊版淺色，圖片沒有受到新版排版約束。</p>
+<p>當時讀到的頁面寬度是 1076 CSS 像素，文件捲動寬度卻達 1577，顯示有水平溢出。再核對 GitHub 的 <code>styles.css</code>，裡面確實已有深色變數與主圖排版規則；一般重新整理後，正式頁面仍未套用。</p>
+<p>這些觀察支持「新 HTML 搭配舊樣式快取」的判斷，但並未逐層判定快取究竟來自瀏覽器或中間節點。修正時，為 231 頁相關樣式連結加入版本參數，例如：</p>
+<pre><code>&lt;link rel="stylesheet" href="../styles.css?v=20261215" /&gt;
+&lt;link rel="stylesheet" href="article.css?v=20261215" /&gt;</code></pre>
+<p>重新部署後，正式首頁讀到帶版本號的樣式網址，背景變為 <code>rgb(43, 45, 49)</code>，文件捲動寬度也回到 1076，與視窗一致。桌面圖文分欄、窄螢幕單欄及公式索引的深色樣式都已實際確認。</p>
+<p>版本參數是這次的修正方式，不會自動替未來更新產生新版本。下一次修改樣式時，仍要同步更新版本識別並檢查正式頁面。</p>
+<h2>驗證結果要連同範圍一起記錄</h2>
+<ul>
+<li><strong>站內引用：</strong>當次 232 個 HTML 頁面中的 3,077 個站內檔案引用無缺檔；這不包含所有外部網址及跨頁錨點。</li>
+<li><strong>色票：</strong>15 組純色對比檢查通過；未涵蓋所有透明背景合成情境。</li>
+<li><strong>腳本回歸：</strong>Sitemap 腳本 44 項、公式驗算器 46 項測試通過。</li>
+<li><strong>公式案例：</strong>93 頁的 2,127 個內嵌案例通過；另 16 頁沒有驗算區塊而略過，包含索引頁。這不等於全篇公式內容都已查證。</li>
+<li><strong>正式畫面：</strong>確認首頁主圖載入、桌面分欄、窄螢幕單欄無水平溢出，以及公式索引顯示 108 篇。</li>
+</ul>
+<p>以上數字描述的是這次改版當時的快照，並非網站日後增加文章後的總量。完整鍵盤操作、各指定斷點、200% 放大與減少動態效果的驗收仍未全部完成；獨立 Mac 選購指南的主題也尚未遷移，因此不能宣稱全站無障礙驗收通過。</p>
+<h2>這次留下的工作方法</h2>
+<div class="takeaway"><p>把「檔案已保存」「程式碼已合併」「部署成功」「正式頁面顯示正確」分開確認。每一個狀態都有自己的證據，前一個成功，仍需要檢查下一個。</p></div>
+<p>這次改版的成果包含一張完整呈現的主圖、一套能延續到既有頁面的品牌樣式，也包含一段可回頭核對的修正紀錄。它正好接上 Bobo Labs 接下來想做的事：讓作品和做出作品的過程一起留下來。</p>
+<h2>資料來源與版本紀錄</h2>
+<ul>
+<li><a href="https://github.com/boboidvtw/bobo-labs/pull/1">PR #1：品牌樣式與主圖更新</a>。</li>
+<li><a href="https://github.com/boboidvtw/bobo-labs/commit/dc1a84fe8893d865bd42167f2d13bd05efd3c3a6">樣式網址版本修正 dc1a84f</a>。</li>
+<li><a href="https://github.com/boboidvtw/bobo-labs/actions/runs/49433367721">修正後的 GitHub Pages 部署紀錄</a>。</li>
+<li><a href="https://github.com/boboidvtw/bobo-labs/blob/dc1a84fe8893d865bd42167f2d13bd05efd3c3a6/docs/brand/2026-12-14-rollout.md">發布前的品牌套用與離線驗證紀錄</a>——其中「草稿、尚未實際瀏覽」是當時狀態，後續部署與畫面確認另見本文。</li>
+<li><a href="2026-12-16-why-bobo-labs.html">為什麼建立 Bobo Labs：把自己的思路留下痕跡</a>。</li>
+</ul>
+<div class="article-foot">改版期間：2026-12-14 至 2026-12-15；本文整理日期：2026-12-16。依本次操作紀錄與公開版本資料，由 AI 協助整理。</div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Bobo Labs</span>
+      <span>Built by hand. No frameworks.</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="article.js" defer></script>
+</body>
+</html>
